@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Home, Menu, Users } from "lucide-react";
+import { Home, ChartNoAxesCombined, CalendarDays } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 type MobileNavItem = {
@@ -15,9 +15,9 @@ type MobileNavItem = {
 };
 
 const items: MobileNavItem[] = [
-  { href: "/mypage", label: "ホーム・申込み", icon: Home, exact: true, tutorial: "mobile-home" },
-  { href: "/mypage/schedules", label: "クラブカレンダー", icon: Users, tutorial: "mobile-schedules" },
-  { href: "/mypage/menu", label: "設定・その他", icon: Menu, tutorial: "mobile-menu" },
+  { href: "/mypage", label: "アプリを選ぶ", icon: Home, exact: true, tutorial: "mobile-home" },
+  { href: "/club-calendar", label: "カレンダー", icon: CalendarDays, tutorial: "mobile-schedules", match: (path) => path.startsWith("/mypage/schedules") || path.startsWith("/mypage/my-calendar") },
+  { href: "/mypage/records", label: "記録", icon: ChartNoAxesCombined, tutorial: "mobile-records", match: (path) => ["/mypage/records", "/mypage/control-tests", "/mypage/growth-report", "/mypage/videos", "/mypage/athletics", "/mypage/unofficial-athletics", "/performance"].some((prefix) => path === prefix || path.startsWith(prefix + "/")) },
 ];
 
 export default function MypageMobileNav() {
