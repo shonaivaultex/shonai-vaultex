@@ -73,7 +73,7 @@ export async function loadFamilyData(context: FamilyContext, reportMonth?: strin
   const historyStartIso = japanMonthStartIso(historyMonth);
 
   const [recordsResult, schedulesResult, attendanceResult, reportsResult, announcementsResult, scansResult, currentStandardResult] = await Promise.all([
-    admin.from("performance_records").select("id,date,category,value,record_kind").eq("user_id", context.athlete.id).gte("date", historyStartDate).order("date"),
+    admin.from("performance_records").select("id,date,category,value,record_kind").eq("user_id", context.athlete.id).not("value", "is", null).gte("date", historyStartDate).order("date"),
     admin.from("schedules").select("id,title,location,starts_at,ends_at,all_day,schedule_type,audience,program_class").gte("starts_at", historyStartIso).order("starts_at"),
     admin.from("schedule_attendance").select("schedule_id,status").eq("user_id", context.athlete.id),
     admin.from("family_monthly_reports").select("id,report_month,coach_message,next_month,published,updated_at").eq("athlete_id", context.athlete.id).eq("published", true).order("report_month", { ascending: false }),

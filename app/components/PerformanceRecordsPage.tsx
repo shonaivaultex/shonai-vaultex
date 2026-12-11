@@ -122,7 +122,8 @@ export default async function PerformanceRecordsPage({ kind, title, eyebrow, des
     .filter(Number.isFinite)
     .sort((a, b) => b - a);
 
-  const safeRecords = recordsWithDetails;
+  const safeRecords = recordsWithDetails.filter((record) => record.value !== null && Number(record.value) > 0);
+  const unmarkedRecords = recordsWithDetails.filter((record) => record.value === null);
   const recordsByCategory = safeRecords.reduce<Record<string, typeof safeRecords>>((groups, record) => {
     (groups[record.category] ??= []).push(record);
     return groups;
@@ -181,6 +182,15 @@ export default async function PerformanceRecordsPage({ kind, title, eyebrow, des
         ) : (
           <div className="mt-10 grid gap-5 lg:grid-cols-3">{eventGroups.map(renderEventCard)}</div>
         )}
+
+        {unmarkedRecords.length > 0 ? <section className="mt-6 rounded-2xl border border-white/10 p-5">
+          <h2 className="font-bold">有効な記録がなかった大会</h2>
+          <p className="mt-2 text-sm text-white/50">自己ベストやランキングの集計には含みません。</p>
+          <ul className="mt-3 space-y-3">{unmarkedRecords.map((record) => <li key={record.id} className="text-sm">
+            <span>{record.date} · {record.category} · 記録なし</span>
+            {record.awareness_note ? <p className="mt-1 whitespace-pre-wrap break-words text-white/50">{record.awareness_note}</p> : null}
+          </li>)}</ul>
+        </section> : null}
 
         <Link href={addHref ?? `/performance?kind=${kind}`} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-4 text-sm font-black tracking-[0.12em] transition hover:bg-orange-400">
           <Plus size={18} aria-hidden="true" /> {addLabel}

@@ -44,7 +44,7 @@ export async function loadMypageDeferredData({
     { data: videoMessageReads },
   ] = await Promise.all([
     supabase.from("announcements").select("id, title, body, priority, created_at").order("created_at", { ascending: false }).limit(10),
-    supabase.from("performance_records").select("id, category, record_kind, value, date, awareness_category, awareness_categories").eq("user_id", userId),
+    supabase.from("performance_records").select("id, category, record_kind, value, date, awareness_category, awareness_categories").eq("user_id", userId).not("value", "is", null),
     supabase.from("video_feedback_requests").select("id, event_name").eq("user_id", userId),
     supabase.from("control_test_scans").select("id, scan_number, measured_on, athlete_standard_version, control_test_measurements(test_code, primary_value, metrics, implement_weight_kg, implement_name, equipment, distance_m, jump_count)").eq("user_id", userId).order("scan_number", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("athlete_scan_standard_sets").select("version, label").eq("is_current", true).maybeSingle(),

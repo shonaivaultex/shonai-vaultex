@@ -15,6 +15,7 @@ export default async function GrowthReportPage() {
     .from("performance_records")
     .select("id, category, value, date, awareness_category, awareness_categories, record_kind")
     .eq("user_id", user.id)
+    .not("value", "is", null)
     .order("date", { ascending: true });
 
   return <main className="min-h-screen bg-[#090a0c] px-5 pb-20 pt-28 text-white sm:px-8">

@@ -21,6 +21,7 @@ export default async function GrowthHistoryPage({ searchParams }: {
   const { data, error } = await supabase.from("performance_records")
     .select("id,category,value,date,record_kind")
     .eq("user_id", user.id).eq("category", category)
+    .not("value", "is", null)
     .order("date", { ascending: false }).order("id", { ascending: false });
   // Match the report's handling of legacy records without an explicit kind.
   const records = (data ?? []).filter(record =>

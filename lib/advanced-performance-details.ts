@@ -32,12 +32,11 @@ const heptathlon: Coefficient[] = [
   { event: "800m", unit: "seconds", direction: "track", a: 0.11193, b: 254, c: 1.88 },
 ];
 
-const octathlonNames = ["100m", "走幅跳", "砲丸投", "400m", "110mH", "走高跳", "やり投", "1000m"];
-const oneThousand: Coefficient = { event: "1000m", unit: "seconds", direction: "track", a: 0.08713, b: 305.5, c: 1.85 };
+const octathlonNames = ["100m", "走幅跳", "砲丸投", "400m", "110mH", "やり投", "走高跳", "1500m"];
 
 export function combinedEventCoefficients(discipline: string) {
   if (discipline === "七種競技") return heptathlon;
-  if (discipline === "八種競技") return octathlonNames.map((name) => name === "1000m" ? oneThousand : decathlon.find((item) => item.event === name)!).filter(Boolean);
+  if (discipline === "八種競技") return octathlonNames.map((name) => decathlon.find((item) => item.event === name)!).filter(Boolean);
   return decathlon;
 }
 
