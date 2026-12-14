@@ -209,6 +209,7 @@ export default function PerformanceEventCard({
             records={records.map((record) => ({
               date: record.date,
               value: Number(record.value),
+              wind_speed: record.wind_speed,
             }))}
           />
         </div>

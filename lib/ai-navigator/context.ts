@@ -1,14 +1,15 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { evaluateAthleteScan, type AthleteMeasurement, type AthleteStandard, type TypeSettings } from "@/lib/athlete-scan";
 import type { AthleteContext } from "@/lib/ai-navigator/knowledge";
+import { personalBestCandidates } from "@/lib/performance-record-values";
 import { unitMap } from "@/lib/performance-events";
 
-type RecordRow = { id: number; category: string; value: number | string; date: string; record_kind: string | null; awareness_category: string | null; awareness_categories: string[] | null; awareness_note: string | null; video_path: string | null };
+type RecordRow = { wind_speed?: number | string | null; performance_record_details?: Array<{value: number | string | null; wind_speed: number | string | null; status: string}>; id: number; category: string; value: number | string; date: string; record_kind: string | null; awareness_category: string | null; awareness_categories: string[] | null; awareness_note: string | null; video_path: string | null };
 type ScanRow = { id: string; scan_number: number; measured_on: string; athlete_standard_version: string | null; profile_snapshot: Record<string, unknown>; control_test_measurements: AthleteMeasurement[] | null };
 
 function bestRecords(records: RecordRow[]) {
   const groups = new Map<string, RecordRow[]>();
-  records.forEach((record) => groups.set(record.category, [...(groups.get(record.category) ?? []), record]));
+  personalBestCandidates(records).forEach((record) => groups.set(record.category, [...(groups.get(record.category) ?? []), record]));
   return [...groups.entries()].map(([category, rows]) => {
     const lowerIsBetter = ["秒", "分"].includes(unitMap[category]);
     const best = rows.reduce((current, row) => lowerIsBetter ? (Number(row.value) < Number(current.value) ? row : current) : (Number(row.value) > Number(current.value) ? row : current));
@@ -42,7 +43,7 @@ export async function getAthleteContext(supabase: SupabaseClient, userId: string
   const thirtyDaysAgo = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
   const [{ data: player }, { data: recordRows }, { data: goals }, { data: scans }, { data: currentSet }] = await Promise.all([
     supabase.from("players").select("name, program_class, event, gender").eq("user_id", userId).maybeSingle(),
-    supabase.from("performance_records").select("id, category, value, date, record_kind, awareness_category, awareness_categories, awareness_note, video_path").eq("user_id", userId).order("date", { ascending: false }).limit(200),
+    supabase.from("performance_records").select("id, category, value, wind_speed, date, record_kind, awareness_category, awareness_categories, awareness_note, video_path, performance_record_details(value, wind_speed, status)").eq("user_id", userId).order("date", { ascending: false }).limit(200),
     supabase.from("performance_goals").select("category, target_value").eq("user_id", userId),
     supabase.from("control_test_scans").select("id, scan_number, measured_on, athlete_standard_version, profile_snapshot, control_test_measurements(test_code, primary_value, metrics, implement_weight_kg, implement_name, equipment, distance_m, jump_count)").eq("user_id", userId).order("scan_number", { ascending: false }).limit(2),
     supabase.from("athlete_scan_standard_sets").select("version").eq("is_current", true).maybeSingle(),

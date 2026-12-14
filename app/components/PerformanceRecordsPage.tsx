@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowLeft, Plus } from "lucide-react";
 import PerformanceEventCard from "@/app/components/PerformanceEventCard";
 import { createClient } from "@/lib/supabase-server";
-import { eventKindMap, isWindLegalForRanking, type PerformanceKind, unitMap } from "@/lib/performance-events";
+import { eventKindMap, type PerformanceKind, unitMap } from "@/lib/performance-events";
+import { competitionDisplayRecord, personalBestCandidates, bestPerformanceValue } from "@/lib/performance-record-values";
 import SeasonSelector from "@/app/components/SeasonSelector";
 import PerformanceRankingPanel, { PerformanceRankingSkeleton } from "@/app/components/PerformanceRankingPanel";
 import { Suspense, type ReactNode } from "react";
@@ -130,17 +131,12 @@ export default async function PerformanceRecordsPage({ kind, title, eyebrow, des
   }, {});
 
   const eventGroups = Object.entries(recordsByCategory).map(([category, categoryRecords]) => {
-    const isTimeEvent = ["秒", "分"].includes(unitMap[category]);
-    const rankingEligibleRecords = categoryRecords.filter((record) => isWindLegalForRanking(category, record.wind_speed));
-    const bestPool = rankingEligibleRecords.length ? rankingEligibleRecords : categoryRecords;
-    const best = bestPool.reduce((currentBest, record) => {
-      const value = Number(record.value);
-      const bestValue = Number(currentBest.value);
-      return isTimeEvent ? (value < bestValue ? record : currentBest) : (value > bestValue ? record : currentBest);
-    });
+    const displayRecords = kind === "athletics" ? categoryRecords.map(competitionDisplayRecord) : categoryRecords;
+    const rankingEligibleRecords = personalBestCandidates(categoryRecords);
+    const best = bestPerformanceValue(rankingEligibleRecords.length ? rankingEligibleRecords : displayRecords)!;
     return {
       category,
-      records: categoryRecords,
+      records: displayRecords,
       best,
       scopeLabel: (rankingEligibleRecords.length ? (selectedYear === null ? "PB" : "SB") : "参考最高") as "PB" | "SB" | "参考最高",
     };
@@ -170,6 +166,7 @@ export default async function PerformanceRecordsPage({ kind, title, eyebrow, des
           <p className="text-xs font-black tracking-[0.22em] text-orange-400">{eyebrow}</p>
           <h1 className="mt-3 text-4xl font-black tracking-[-0.04em] sm:text-5xl">{title}</h1>
           <p className="mt-3 leading-7 text-white/60">{description}</p>
+          {kind === "athletics" && <p className="mt-2 text-xs leading-6 text-white/45">履歴・グラフには追い風参考も表示します。風速対象種目のPB・SBは追い風＋2.0m/s以下で集計します（風速未登録を含む）。</p>}
         </header>
         {beforeRecords}
         <SeasonSelector years={availableYears} selectedYear={selectedYear} />

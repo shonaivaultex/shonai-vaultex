@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
-type RecordData = { date: string; value: number };
+type RecordData = { date: string; value: number; wind_speed?: number | string | null };
 const DAY = 86_400_000;
 const formatDate = (timestamp: number, yearOnly = false) => new Date(timestamp).toLocaleDateString("ja-JP", {
   timeZone: "UTC", year: "numeric", ...(yearOnly ? {} : { month: "numeric" as const, day: "numeric" as const }),
@@ -65,7 +65,7 @@ export default function PerformanceChart({ records, unit }: { records: RecordDat
                 contentStyle={{ border: "1px solid #ff7a00", borderRadius: 10, background: "#111", padding: "8px 11px" }}
                 labelStyle={{ color: "#bbb", fontSize: 12 }} itemStyle={{ color: "#ff7a00", fontSize: 14 }}
                 labelFormatter={(label) => formatDate(Number(label))}
-                formatter={(value) => [`${value}${unit ?? ""}`, "記録"]} />
+                formatter={(value, _name, item) => [`${value}${unit ?? ""}${Number(item.payload?.wind_speed) > 2 ? "（追い風参考）" : ""}`, "記録"]} />
               <Line type="linear" dataKey="value" stroke="#ff7a00" strokeWidth={2}
                 dot={visible.length <= 30 ? { r: 3, fill: "#ff7a00", strokeWidth: 0 } : false}
                 activeDot={{ r: 5, stroke: "#fff", strokeWidth: 2 }} isAnimationActive={false} />
