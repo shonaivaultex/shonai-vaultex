@@ -10,6 +10,7 @@ const formatDate = (timestamp: number, yearOnly = false) => new Date(timestamp).
 });
 
 export default function PerformanceChart({ records, unit }: { records: RecordData[]; unit?: string }) {
+  const lowerIsBetter = unit === "秒" || unit === "分";
   const id = useId();
   const [period, setPeriod] = useState("recent");
   const data = useMemo(() => records
@@ -58,7 +59,7 @@ export default function PerformanceChart({ records, unit }: { records: RecordDat
               <XAxis dataKey="timestamp" type="number" scale="time" domain={domain}
                 tickFormatter={(value: number) => longPeriod ? formatDate(value, true) : new Date(value).toLocaleDateString("ja-JP", { timeZone: "UTC", month: "numeric", day: "numeric" })}
                 stroke="#888" tick={{ fontSize: 11 }} tickCount={4} minTickGap={36} tickLine={false} />
-              <YAxis stroke="#888" domain={[Math.max(0, minimum - padding), maximum + padding]}
+              <YAxis stroke="#888" domain={[Math.max(0, minimum - padding), maximum + padding]} reversed={lowerIsBetter}
                 tickFormatter={(value: number) => value.toLocaleString("ja-JP", { maximumFractionDigits: 2 })}
                 tick={{ fontSize: 11 }} tickCount={4} width={42} tickLine={false} axisLine={false} />
               <Tooltip cursor={{ stroke: "rgba(255,122,0,0.35)", strokeDasharray: "4 4" }}
@@ -72,7 +73,7 @@ export default function PerformanceChart({ records, unit }: { records: RecordDat
             </LineChart>
           </ResponsiveContainer>
         </div>
-        <p className="mt-2 text-[11px] text-white/40">グラフに触れると日付と記録を確認できます。全記録は履歴から確認できます。</p>
+        <p className="mt-2 text-[11px] text-white/40">上に行くほど良い記録です{lowerIsBetter ? "（タイムは短いほど上）" : ""}。グラフに触れると日付と記録を確認できます。</p>
       </>}
     </section>
   );
