@@ -1,3 +1,4 @@
+import CompactCompetitionRanking from "@/app/components/CompactCompetitionRanking";
 import { createClient } from "@/lib/supabase-server";
 import type { PerformanceKind } from "@/lib/performance-events";
 
@@ -18,6 +19,12 @@ export function PerformanceRankingSkeleton() {
 
 export default async function PerformanceRankingPanel({ category, kind, selectedYear, bestValue, unit }: { category: string; kind: PerformanceKind; selectedYear: number | null; bestValue: number; unit: string }) {
   const supabase = await createClient();
+  if (kind === "athletics") {
+    const { data: auth } = await supabase.auth.getClaims();
+    if (!auth?.claims.sub) return null;
+    const { data: player } = await supabase.from("players").select("gender,birth_date").eq("user_id", auth.claims.sub).single();
+    return <CompactCompetitionRanking category={category} unit={unit} initialGender={player?.gender ?? null} birthDate={player?.birth_date ?? null}/>;
+  }
   const [{ data: rankingData }, { data: leaderboardData }] = await Promise.all([
     supabase.rpc("get_performance_rankings", { p_category: category, p_record_kind: kind, p_year: selectedYear }).maybeSingle(),
     supabase.rpc("get_performance_leaderboard", { p_category: category, p_record_kind: kind, p_year: selectedYear }),

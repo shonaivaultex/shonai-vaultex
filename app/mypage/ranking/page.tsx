@@ -1,3 +1,4 @@
+import CompactCompetitionRanking from "@/app/components/CompactCompetitionRanking";
 import Link from "next/link";
 import { ArrowLeft, ChevronRight, Medal, TrendingUp, Trophy } from "lucide-react";
 import { redirect } from "next/navigation";
@@ -76,7 +77,7 @@ function GrowthPodiumCard({ row, unit }: { row: GrowthRankingRow; unit: string }
   </article>;
 }
 
-export default async function RankingPage({ searchParams }: { searchParams: Promise<{ category?: string; gender?: string; scope?: string; period?: string; mode?: string; kind?: string }> }) {
+async function LegacyRankingPage({ searchParams }: { searchParams: Promise<{ category?: string; gender?: string; scope?: string; period?: string; mode?: string; kind?: string }> }) {
   const query = await searchParams;
   const supabase = await createClient();
   const { data: authData } = await supabase.auth.getClaims();
@@ -168,4 +169,24 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
       <div className="flex items-center gap-4"><Trophy className="shrink-0 text-orange-400"/><div className="min-w-0 flex-1"><span className="text-[9px] font-black tracking-[.16em] text-orange-300">YOUR POSITION</span><strong className="mt-1 block truncate">{current.leaderboard_position}位 / {current.total_count}人 ・ {formatValue(current.best_value, unit)}</strong>{gap !== null ? <span className="mt-1 block text-[10px] text-white/45">ひとつ上まで {gap.toLocaleString("ja-JP", { maximumFractionDigits: 3 })}{unit}</span> : <span className="mt-1 block text-[10px] text-white/45">現在この条件のトップです</span>}</div></div>
     </aside> : mode === "growth" && currentGrowth ? <aside className="fixed inset-x-3 bottom-3 z-30 mx-auto max-w-2xl rounded-2xl border border-emerald-400/45 bg-[#0d1915]/95 p-4 shadow-2xl backdrop-blur sm:bottom-5"><div className="flex items-center gap-4"><TrendingUp className="shrink-0 text-emerald-300"/><div><span className="text-[9px] font-black tracking-[.16em] text-emerald-300">YOUR YEARLY GROWTH</span><strong className="mt-1 block">{currentGrowth.leaderboard_position}位 / {currentGrowth.total_count}人 ・ {Number(currentGrowth.growth_percent) > 0 ? "+" : ""}{Number(currentGrowth.growth_percent).toFixed(1)}%</strong></div></div></aside> : null}
   </main>;
+}
+
+
+export default async function RankingPage({ searchParams }: { searchParams: Promise<{ category?: string; gender?: string; scope?: string; period?: string; mode?: string; kind?: string }> }) {
+  const query = await searchParams;
+  if (query.mode === "growth") return <LegacyRankingPage searchParams={searchParams}/>;
+  const supabase = await createClient();
+  const { data: auth } = await supabase.auth.getClaims();
+  if (!auth?.claims.sub) redirect("/login?next=/mypage/ranking");
+  const { data: player } = await supabase.from("players").select("event,gender,birth_date").eq("user_id", auth.claims.sub).single();
+  if (!player) redirect("/profile/create");
+  const categories = eventNamesByKind("athletics");
+  const category = categories.includes(query.category ?? "") ? query.category! : categories.includes(player.event ?? "") ? player.event! : "100m";
+  return <main className="min-h-screen bg-[#090a0c] px-4 pb-24 pt-24 text-white"><div className="mx-auto max-w-xl">
+    <Link href="/mypage/athletics" className="text-sm text-white/60">← 大会記録</Link>
+    <h1 className="mt-5 text-2xl font-bold">ランキング</h1>
+    <form className="mt-4 flex items-end gap-2"><label className="min-w-0 flex-1 text-xs text-white/60">種目<select name="category" defaultValue={category} className="mt-1 min-h-11 w-full rounded-xl border border-white/15 bg-[#171717] px-3 text-sm text-white">{categories.map((event) => <option key={event}>{event}</option>)}</select></label><button className="min-h-11 rounded-xl bg-orange-500 px-4 text-sm font-bold text-black">表示</button></form>
+    <CompactCompetitionRanking key={category} category={category} unit={unitMap[category] ?? ""} initialGender={query.gender ?? player.gender} birthDate={player.birth_date}/>
+    <Link href={rankingHref(category, player.gender ?? "male", "overall", "all", "growth")} className="mt-5 inline-block text-xs text-white/45 underline">年間の伸び率を見る</Link>
+  </div></main>;
 }
