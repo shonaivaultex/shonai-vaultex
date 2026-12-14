@@ -22,8 +22,8 @@ export default async function PerformanceRankingPanel({ category, kind, selected
   if (kind === "athletics") {
     const { data: auth } = await supabase.auth.getClaims();
     if (!auth?.claims.sub) return null;
-    const { data: player } = await supabase.from("players").select("gender,birth_date").eq("user_id", auth.claims.sub).single();
-    return <CompactCompetitionRanking category={category} unit={unit} initialGender={player?.gender ?? null} birthDate={player?.birth_date ?? null}/>;
+    const { data: player } = await supabase.from("players").select("gender").eq("user_id", auth.claims.sub).single();
+    return <CompactCompetitionRanking category={category} unit={unit} initialGender={player?.gender ?? null}/>;
   }
   const [{ data: rankingData }, { data: leaderboardData }] = await Promise.all([
     supabase.rpc("get_performance_rankings", { p_category: category, p_record_kind: kind, p_year: selectedYear }).maybeSingle(),

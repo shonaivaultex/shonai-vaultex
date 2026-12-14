@@ -178,7 +178,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getClaims();
   if (!auth?.claims.sub) redirect("/login?next=/mypage/ranking");
-  const { data: player } = await supabase.from("players").select("event,gender,birth_date").eq("user_id", auth.claims.sub).single();
+  const { data: player } = await supabase.from("players").select("event,gender").eq("user_id", auth.claims.sub).single();
   if (!player) redirect("/profile/create");
   const categories = eventNamesByKind("athletics");
   const category = categories.includes(query.category ?? "") ? query.category! : categories.includes(player.event ?? "") ? player.event! : "100m";
@@ -186,7 +186,7 @@ export default async function RankingPage({ searchParams }: { searchParams: Prom
     <Link href="/mypage/athletics" className="text-sm text-white/60">← 大会記録</Link>
     <h1 className="mt-5 text-2xl font-bold">ランキング</h1>
     <form className="mt-4 flex items-end gap-2"><label className="min-w-0 flex-1 text-xs text-white/60">種目<select name="category" defaultValue={category} className="mt-1 min-h-11 w-full rounded-xl border border-white/15 bg-[#171717] px-3 text-sm text-white">{categories.map((event) => <option key={event}>{event}</option>)}</select></label><button className="min-h-11 rounded-xl bg-orange-500 px-4 text-sm font-bold text-black">表示</button></form>
-    <CompactCompetitionRanking key={category} category={category} unit={unitMap[category] ?? ""} initialGender={query.gender ?? player.gender} birthDate={player.birth_date}/>
+    <CompactCompetitionRanking key={category} category={category} unit={unitMap[category] ?? ""} initialGender={query.gender ?? player.gender}/>
     <Link href={rankingHref(category, player.gender ?? "male", "overall", "all", "growth")} className="mt-5 inline-block text-xs text-white/45 underline">年間の伸び率を見る</Link>
   </div></main>;
 }
