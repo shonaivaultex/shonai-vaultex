@@ -57,6 +57,7 @@ export const performanceEvents: PerformanceEvent[] = [
   { name: "砲丸投（5kg）", unit: "m", kind: "athletics" },
   { name: "砲丸投（中学四種）", unit: "m", kind: "athletics" },
   { name: "円盤投", unit: "m", kind: "athletics" },
+  { name: "円盤投（1.5kg）", unit: "m", kind: "athletics" },
   { name: "円盤投（1.75kg）", unit: "m", kind: "athletics" },
   { name: "ハンマー投", unit: "m", kind: "athletics" },
   { name: "やり投", unit: "m", kind: "athletics" },
@@ -110,7 +111,7 @@ export const unitMap = Object.fromEntries(
 
 export const windAffectedEvents = ["60m", "100m", "200m", "80mH", "100mH", "110mH", "110mH（0.914m）", "110mJH", "走幅跳", "三段跳"] as const;
 
-export const competitionAttemptEvents = ["走幅跳", "三段跳", "砲丸投", "砲丸投（6kg）", "砲丸投（5kg）", "砲丸投（中学四種）", "円盤投", "円盤投（1.75kg）", "ハンマー投", "やり投", "ジャベリックスロー"] as const;
+export const competitionAttemptEvents = ["走幅跳", "三段跳", "砲丸投", "砲丸投（6kg）", "砲丸投（5kg）", "砲丸投（中学四種）", "円盤投", "円盤投（1.5kg）", "円盤投（1.75kg）", "ハンマー投", "やり投", "ジャベリックスロー"] as const;
 export const competitionRoundEvents = ["60m", "100m", "200m", "300m", "400m", "800m", "1500m", "5000m", "80mH", "100mH", "110mH", "110mH（0.914m）", "110mJH", "300mH", "400mH"] as const;
 export const competitionBarEvents = ["走高跳", "棒高跳"] as const;
 export const competitionCombinedEvents = ["十種競技", "八種競技", "七種競技"] as const;
