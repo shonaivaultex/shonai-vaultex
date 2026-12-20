@@ -5,7 +5,7 @@ const destinations = [
   ["/mypage/growth-report", "記録の推移", "これまでの変化を振り返る"],
   ["/mypage/videos", "動画", "共有された動画を見る・保存する"],
   ["/mypage/athletics", "大会記録", "大会・記録会の結果を確認する"],
-  ["/mypage/ranking", "ランキング", "累計・学年別のトップ5を見る"],
+  ["/mypage/ranking", "ランキング", "累計トップ10・学年別トップ5を見る"],
   ["/mypage/unofficial-athletics", "練習記録", "練習で測った記録を確認する"],
 ];
 
