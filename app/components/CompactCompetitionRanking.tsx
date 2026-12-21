@@ -12,7 +12,7 @@ export default function CompactCompetitionRanking({ category, unit, initialGende
   const [grade, setGrade] = useState("高3");
   const [revision, setRevision] = useState(0);
   const [result, setResult] = useState<{ key: string; rows: Row[]; error: boolean } | null>(null);
-  const limit = mode === "grade" ? 5 : 10;
+  const limit = 10;
   const key = `${category}:${gender}:${mode}:${grade}:${revision}`;
   useEffect(() => {
     let active = true;
