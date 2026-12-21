@@ -20,7 +20,7 @@ export default function LoginPage() {
     const authType = hash.get("type");
     const lineResult = params.get("line");
     const lineMessage = lineResult === "not_connected"
-      ? "先にメールアドレスでログインし、設定からLINEを連携してください。"
+      ? "申請中の方は承認をお待ちください。既存会員はメールでログインして設定からLINEを連携できます。"
       : lineResult
         ? "LINEログインを完了できませんでした。もう一度お試しください。"
         : "";
@@ -129,6 +129,8 @@ const { error } = await supabase.auth.signInWithPassword({
         ) : (
         <>
         <a href="/api/line/connect?mode=login&next=/mypage" className="mt-9 flex w-full items-center justify-center gap-2 bg-[#06c755] px-5 py-4 text-sm font-black text-white transition hover:bg-[#05b64d]"><MessageCircle size={19}/>LINEでログイン</a>
+        <a href="/join" className="mt-3 block rounded-xl border border-green-500 px-3 py-3 text-center font-bold text-green-400">初めての方｜LINEで新規会員登録</a>
+        <p className="mt-2 text-xs text-white/65">すでに会員の方は再登録不要です。LINE未連携の方はメールでログイン後、設定から連携してください。</p>
         {lineError && <p role="alert" className="mt-3 border-l-2 border-orange-500 bg-orange-500/10 px-4 py-3 text-sm text-orange-200">{lineError}</p>}
         <div className="my-6 flex items-center gap-3 text-[11px] text-white/30"><span className="h-px flex-1 bg-white/10"/>またはメールアドレス<span className="h-px flex-1 bg-white/10"/></div>
         <form onSubmit={handleLogin} className="space-y-5">

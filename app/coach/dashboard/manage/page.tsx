@@ -1,3 +1,4 @@
+import LineRequests from "./LineRequests";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
@@ -19,7 +20,7 @@ import MemberManagement from "@/app/components/MemberManagement";
 import BugReportManager, { type BugReportItem } from "@/app/components/BugReportManager";
 import CoachInvitationManager from "@/app/components/CoachInvitationManager";
 
-export default async function CoachManagementPage() {
+export default async function CoachManagementPage({searchParams}:{searchParams:Promise<{join?:string}>}) {
   const supabase = await createClient();
   const { data: authData } = await supabase.auth.getClaims();
   const userId = authData?.claims.sub;
@@ -142,6 +143,7 @@ export default async function CoachManagementPage() {
     {adminRole ? <section id="invite" className="mt-8 rounded-2xl border border-white/10 bg-[#101216] p-5">
       <h2 className="inline-flex items-center gap-2 text-sm font-black tracking-[0.1em] text-violet-300"><span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-violet-500/20">04</span>招待・会員追加</h2>
       <p className="mt-2 text-xs text-white/55">招待を送って、チーム人数を増やしやすくします。</p>
+      <LineRequests status={(await searchParams).join} />
       <CoachInvitationManager />
     </section> : null}
     <section id="report" className="mt-8 rounded-2xl border border-white/10 bg-[#101216] p-5">
