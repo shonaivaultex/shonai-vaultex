@@ -1,0 +1,157 @@
+import { NextResponse } from "next/server";
+import { createAdminClient, hasAdminKey } from "@/lib/supabase-admin";
+import { sendLineMessage } from "@/lib/line";
+
+// Museなど外部の信頼できるクライアントから予定を受け付ける入口。
+// Authorization: Bearer <MUSE_INTAKE_API_KEY> が必須。
+// 予定を schedules に登録し、任意で announcements（公開お知らせ）作成と
+// LINE連携済み会員への通知を行う。
+
+type IntakeBody = {
+  title?: string;
+  starts_at?: string;
+  ends_at?: string | null;
+  location?: string | null;
+  details?: string | null;
+  schedule_type?: string;
+  audience?: string;
+  program_class?: string | null;
+  announce?: boolean;
+  announcement_title?: string;
+  announcement_body?: string;
+  notify_line?: boolean;
+};
+
+const SCHEDULE_TYPES = ["practice", "competition", "measurement", "other"];
+const PROGRAM_CLASSES = ["ジュニア", "ユース", "エリート", "マスターズ"];
+
+function unauthorized() {
+  return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
+}
+
+export async function POST(request: Request) {
+  const expected = process.env.MUSE_INTAKE_API_KEY;
+  if (!expected) {
+    return NextResponse.json({ ok: false, error: "intake_not_configured" }, { status: 503 });
+  }
+  const auth = request.headers.get("authorization") || "";
+  if (auth !== `Bearer ${expected}`) return unauthorized();
+  if (!hasAdminKey()) {
+    return NextResponse.json({ ok: false, error: "admin_key_missing" }, { status: 503 });
+  }
+
+  let body: IntakeBody;
+  try {
+    body = (await request.json()) as IntakeBody;
+  } catch {
+    return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
+  }
+
+  const title = (body.title || "").trim();
+  const startsAt = body.starts_at ? new Date(body.starts_at) : null;
+  if (!title || title.length > 100 || !startsAt || Number.isNaN(startsAt.getTime())) {
+    return NextResponse.json({ ok: false, error: "title_and_starts_at_required" }, { status: 400 });
+  }
+  const endsAt = body.ends_at ? new Date(body.ends_at) : null;
+  if (endsAt && (Number.isNaN(endsAt.getTime()) || endsAt < startsAt)) {
+    return NextResponse.json({ ok: false, error: "invalid_ends_at" }, { status: 400 });
+  }
+  const scheduleType = SCHEDULE_TYPES.includes(body.schedule_type || "")
+    ? (body.schedule_type as string)
+    : "practice";
+  const audience = body.audience === "class" ? "class" : "all";
+  const programClass =
+    audience === "class" && PROGRAM_CLASSES.includes(body.program_class || "")
+      ? (body.program_class as string)
+      : null;
+  if (audience === "class" && !programClass) {
+    return NextResponse.json({ ok: false, error: "program_class_required" }, { status: 400 });
+  }
+
+  const supabase = createAdminClient();
+
+  const { data: admins } = await supabase
+    .from("user_roles")
+    .select("user_id")
+    .eq("role", "admin")
+    .limit(1);
+  const authorId = admins?.[0]?.user_id;
+  if (!authorId) {
+    return NextResponse.json({ ok: false, error: "admin_user_not_found" }, { status: 503 });
+  }
+
+  const { data: schedule, error: scheduleError } = await supabase
+    .from("schedules")
+    .insert({
+      author_id: authorId,
+      title,
+      details: body.details?.slice(0, 2000) || null,
+      location: body.location?.slice(0, 200) || null,
+      starts_at: startsAt.toISOString(),
+      ends_at: endsAt ? endsAt.toISOString() : null,
+      schedule_type: scheduleType,
+      audience,
+      program_class: programClass,
+    })
+    .select("id")
+    .single();
+  if (scheduleError) {
+    return NextResponse.json(
+      { ok: false, error: "schedule_insert_failed", detail: scheduleError.message },
+      { status: 500 },
+    );
+  }
+
+  let announcementId: number | null = null;
+  if (body.announce) {
+    const annTitle = (body.announcement_title || `予定追加：${title}`).slice(0, 100);
+    const annBody = (body.announcement_body || body.details || title).slice(0, 2000);
+    const { data: announcement, error: annError } = await supabase
+      .from("announcements")
+      .insert({
+        author_id: authorId,
+        title: annTitle,
+        body: annBody,
+        audience,
+        program_class: programClass,
+        priority: "normal",
+        is_public: true,
+      })
+      .select("id")
+      .single();
+    if (!annError) announcementId = announcement.id;
+  }
+
+  let lineSent = 0;
+  let lineFailed = 0;
+  if (body.notify_line) {
+    const { data: connections } = await supabase
+      .from("line_account_connections")
+      .select("line_user_id")
+      .eq("notify_schedule", true);
+    const when = startsAt.toLocaleString("ja-JP", {
+      timeZone: "Asia/Tokyo",
+      month: "numeric",
+      day: "numeric",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    const text = `${when}〜${body.location ? `\n場所：${body.location}` : ""}${body.details ? `\n${body.details}` : ""}`;
+    for (const conn of connections ?? []) {
+      const result = await sendLineMessage(conn.line_user_id, `予定追加：${title}`, text, "/schedule").catch(
+        () => ({ sent: false }),
+      );
+      if (result.sent) lineSent += 1;
+      else lineFailed += 1;
+    }
+  }
+
+  return NextResponse.json({
+    ok: true,
+    schedule_id: schedule.id,
+    announcement_id: announcementId,
+    line_sent: lineSent,
+    line_failed: lineFailed,
+  });
+}
