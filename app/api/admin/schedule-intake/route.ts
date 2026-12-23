@@ -155,3 +155,80 @@ export async function POST(request: Request) {
     line_failed: lineFailed,
   });
 }
+
+// 参加者（出欠回答）を読む入口。
+// GET ?schedule_id=123 または ?date=YYYY-MM-DD（その日の予定すべて）
+export async function GET(request: Request) {
+  const expected = process.env.MUSE_INTAKE_API_KEY;
+  if (!expected) {
+    return NextResponse.json({ ok: false, error: "intake_not_configured" }, { status: 503 });
+  }
+  const auth = request.headers.get("authorization") || "";
+  if (auth !== `Bearer ${expected}`) return unauthorized();
+  if (!hasAdminKey()) {
+    return NextResponse.json({ ok: false, error: "admin_key_missing" }, { status: 503 });
+  }
+
+  const url = new URL(request.url);
+  const scheduleId = url.searchParams.get("schedule_id");
+  const date = url.searchParams.get("date");
+  const supabase = createAdminClient();
+
+  let query = supabase
+    .from("schedules")
+    .select("id,title,location,starts_at,ends_at,schedule_type,audience,program_class")
+    .order("starts_at")
+    .limit(50);
+  if (scheduleId) {
+    query = query.eq("id", Number(scheduleId));
+  } else if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    query = query
+      .gte("starts_at", `${date}T00:00:00+09:00`)
+      .lt("starts_at", `${date}T23:59:59+09:00`);
+  } else {
+    query = query.gte("starts_at", new Date().toISOString());
+  }
+  const { data: schedules, error } = await query;
+  if (error) {
+    return NextResponse.json({ ok: false, error: "schedule_read_failed", detail: error.message }, { status: 500 });
+  }
+
+  const ids = (schedules ?? []).map((s) => s.id);
+  const { data: attendance } = ids.length
+    ? await supabase
+        .from("schedule_attendance")
+        .select("schedule_id,user_id,status,comment,updated_at")
+        .in("schedule_id", ids)
+    : { data: [] };
+  const userIds = [...new Set((attendance ?? []).map((a) => a.user_id))];
+  const { data: players } = userIds.length
+    ? await supabase.from("players").select("user_id,name,grade,program_class").in("user_id", userIds)
+    : { data: [] };
+  const nameByUser = new Map((players ?? []).map((p) => [p.user_id, p]));
+
+  const result = (schedules ?? []).map((s) => {
+    const rows = (attendance ?? []).filter((a) => a.schedule_id === s.id);
+    const pick = (status: string) =>
+      rows
+        .filter((a) => a.status === status)
+        .map((a) => ({
+          name: nameByUser.get(a.user_id)?.name ?? "(名前未登録)",
+          grade: nameByUser.get(a.user_id)?.grade ?? null,
+          program_class: nameByUser.get(a.user_id)?.program_class ?? null,
+          comment: a.comment,
+        }));
+    return {
+      ...s,
+      attending: pick("attending"),
+      absent: pick("absent"),
+      undecided: pick("undecided"),
+      counts: {
+        attending: rows.filter((a) => a.status === "attending").length,
+        absent: rows.filter((a) => a.status === "absent").length,
+        undecided: rows.filter((a) => a.status === "undecided").length,
+      },
+    };
+  });
+
+  return NextResponse.json({ ok: true, schedules: result });
+}
