@@ -5,7 +5,7 @@ import { CtaLink } from "../components/ui/CtaLink";
 import { SectionLabel } from "../components/ui/SectionLabel";
 
 const approaches = [
-  ["UNDERSTAND", "まず、あなたを知る", "カウンセリングから始め、性格や考え方、競技経験、生活のリズムまで確認します。決められた型へ当てはめず、その人に合う目標と進み方を一緒に考えます。"],
+  ["UNDERSTAND", "まず、あなたを知る", "公式LINEでの相談から始め、性格や考え方、競技経験、生活のリズムまで確認します。決められた型へ当てはめず、その人に合う目標と進み方を一緒に考えます。必要な場合は、対面やオンラインで直接お話しすることもできます。"],
   ["CONNECT", "自然に輪へ入れる", "レクリエーションや共通の練習、準備・計測・動画撮影などを通して、初めてでも関わりやすい空気をつくります。一人で集中したい時間も大切にします。"],
   ["IMPROVE", "感覚と根拠で伸ばす", "コーチ陣の競技・指導経験に、測定データ、動作分析、研究による知見を組み合わせます。曖昧にせず、本人が納得して取り組める指導を行います。"],
   ["PREPARE", "安心して本番へ向かう", "否定的な言葉で動かすのではなく、試合までに必要な準備を一つずつ整えます。不安を小さくし、自分の力を発揮できる状態をつくります。"],
@@ -99,7 +99,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-orange-500 py-24 text-[#090a0c] sm:py-32">
         <div className="pointer-events-none absolute -right-4 -top-16 text-[10rem] font-black leading-none text-black/10 sm:text-[16rem]">START</div>
         <motion.div {...reveal} className="relative mx-auto grid max-w-7xl gap-10 px-6 sm:px-10 md:grid-cols-[1fr_auto] md:items-end lg:px-12">
-          <div><p className="text-xs font-black tracking-[.28em]">YOUR FIRST STEP</p><h2 className="mt-5 text-4xl font-black sm:text-5xl md:text-6xl">まずは、話すことから。</h2><p className="mt-5 max-w-xl text-sm font-bold leading-7 text-black/65">入会を決めていなくても大丈夫です。やりたいことや今困っていることを、そのままお聞かせください。</p></div>
+          <div><p className="text-xs font-black tracking-[.28em]">YOUR FIRST STEP</p><h2 className="mt-5 text-4xl font-black sm:text-5xl md:text-6xl">まずは、公式LINEから。</h2><p className="mt-5 max-w-xl text-sm font-bold leading-7 text-black/65">入会を決めていなくても大丈夫です。学年・種目・やりたいことや今困っていることを、公式LINEでそのままお聞かせください。内容を確認して、こちらから返信します。</p></div>
           <div className="flex flex-col gap-3 sm:flex-row"><CtaLink href="https://line.me/R/ti/p/@082fhyco" variant="outline">公式LINEで相談する</CtaLink><CtaLink href="/schedule" variant="outline">スケジュールを見る</CtaLink></div>
         </motion.div>
       </section>
