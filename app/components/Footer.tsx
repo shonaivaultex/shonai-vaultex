@@ -4,7 +4,7 @@ import { lineOfficialUrl, siteNavigation } from "./site";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#090a0c] py-12 text-white">
+    <footer className="border-t border-white/10 bg-[#0a1220] py-12 text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-end lg:px-10">
         <div>
           <Link href="/" className="inline-block leading-none">
@@ -29,6 +29,18 @@ export default function Footer() {
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/faq"
+            className="text-xs font-bold tracking-[0.1em] text-white/65 transition-colors hover:text-orange-500"
+          >
+            よくある質問
+          </Link>
+          <Link
+            href="/privacy"
+            className="text-xs font-bold tracking-[0.1em] text-white/65 transition-colors hover:text-orange-500"
+          >
+            プライバシーポリシー
+          </Link>
           <a
             href="mailto:shonaivaultex@gmail.com"
             className="flex items-center gap-1 text-xs font-bold tracking-[0.1em] text-white/65 transition-colors hover:text-orange-500"
