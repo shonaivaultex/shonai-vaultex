@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient, hasAdminKey } from "@/lib/supabase-admin";
 import { sendLineMessage } from "@/lib/line";
+import { encodeAction } from "@/lib/line-registration";
 
 // Museなど外部の信頼できるクライアントから予定を受け付ける入口。
 // Authorization: Bearer <MUSE_INTAKE_API_KEY> が必須。
@@ -138,11 +139,38 @@ export async function POST(request: Request) {
       minute: "2-digit",
     });
     const text = `${when}〜${body.location ? `\n場所：${body.location}` : ""}${body.details ? `\n${body.details}` : ""}`;
+    const messagingSecret = process.env.LINE_MESSAGING_CHANNEL_SECRET;
+    const messagingToken = process.env.LINE_MESSAGING_CHANNEL_ACCESS_TOKEN;
+    const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://shonai-vaultex.vercel.app").replace(/\/$/, "");
     for (const conn of connections ?? []) {
-      const result = await sendLineMessage(conn.line_user_id, `予定追加：${title}`, text, "/schedule").catch(
-        () => ({ sent: false }),
-      );
-      if (result.sent) lineSent += 1;
+      let sent = false;
+      if (messagingSecret && messagingToken) {
+        // 押すだけで参加申込みできるクイックリプライボタン付きで送る。
+        const expires = Math.min(startsAt.getTime(), Date.now() + 7 * 24 * 60 * 60_000);
+        const response = await fetch("https://api.line.me/v2/bot/message/push", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${messagingToken}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            to: conn.line_user_id,
+            messages: [{
+              type: "text",
+              text: `予定追加：${title}\n${text}\n参加する場合は下のボタンを押してください。詳しくはアプリで確認できます。\n${appUrl}/mypage/schedules`,
+              quickReply: { items: [
+                { type: "action", action: { type: "postback", label: "参加する", data: encodeAction({ mode: "join", schedule: String(schedule.id), confirm: true, expires }, conn.line_user_id, messagingSecret), displayText: "参加する" } },
+                { type: "action", action: { type: "uri", label: "詳しくはアプリで", uri: `${appUrl}/mypage/schedules` } },
+              ] },
+            }],
+          }),
+          cache: "no-store",
+        }).catch(() => null);
+        sent = Boolean(response?.ok);
+      } else {
+        const result = await sendLineMessage(conn.line_user_id, `予定追加：${title}`, text, "/schedule").catch(
+          () => ({ sent: false }),
+        );
+        sent = result.sent;
+      }
+      if (sent) lineSent += 1;
       else lineFailed += 1;
     }
   }
