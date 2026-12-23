@@ -2,6 +2,12 @@ import { ProgramCard } from "../components/ProgramCard";
 import { programs } from "../components/program-data";
 import { SectionLabel } from "../components/ui/SectionLabel";
 import Image from "next/image";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "プログラム",
+  description: "SHONAI VAULTEXの年代カテゴリー（JUNIOR／YOUTH／ELITE／MASTERS）をご案内します。2027年度トライアル活動は中学生以上が対象です。",
+};
 
 export default function ProgramIndexPage() {
   return (
@@ -32,6 +38,7 @@ export default function ProgramIndexPage() {
         <div className="mb-10 max-w-3xl rounded-2xl border border-orange-500/25 bg-orange-500/[.05] p-6">
           <p className="text-xs font-black tracking-[0.2em] text-orange-400">ABOUT ATHLETE CATEGORY</p>
           <p className="mt-3 text-sm leading-7 text-white/65">JUNIOR / YOUTH / ELITE / MASTERSは、CONTROL TEST条件・安全管理・ランキング・SESSION参加条件などを適切に運用するための年代カテゴリーです。所属先や上下関係、昇格制度を表すものではありません。</p>
+          <p className="mt-3 text-sm leading-7 text-white/65">なお、2027年度のトライアル活動は中学生以上が対象です。JUNIOR（小学生）向けの定期コースは今回の募集対象には含みません。今後の開催については、体制が整い次第ご案内します。</p>
         </div>
         <p className="mb-6 text-xs font-black tracking-[0.28em] text-white/45">{programs.length.toString().padStart(2, "0")} CATEGORIES</p>
         <div className="border-y border-white/10">

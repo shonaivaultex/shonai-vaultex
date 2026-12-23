@@ -106,7 +106,7 @@ export default function HomePage() {
             {[
               ["土日中心・不定期開催", "仕事や大会の日程に合わせて開催します。毎週の開催ではありません。日時・場所は開催ごとにお知らせします。"],
               ["事前申込みで参加", "開催ごとに定員・申込締切・受付方法をご案内します。参加前に各回の案内をご確認ください。"],
-              ["活動とアプリを一緒に育てる", "予定の確認や参加申込みを中心に、VAULTEXの使いやすさも確かめる一年に。記録や動画は希望に応じて活用し、参加者の声を改善につなげます。"],
+              ["活動とアプリを一緒に育てる", "予定の確認や参加申込みを中心に、マイページの使いやすさも一緒に確かめる一年に。記録や動画は希望に応じて活用し、参加者の声を改善につなげます。"],
             ].map(([title, body]) => (
               <article key={title} className="rounded-2xl border border-white/15 bg-[#111317] p-6">
                 <h3 className="text-lg font-black text-orange-400">{title}</h3>
@@ -124,7 +124,7 @@ export default function HomePage() {
               <div className="rounded-xl border border-white/10 p-5"><h4 className="font-bold">初めての方の体験枠</h4><p className="mt-2 text-sm leading-6 text-white/65">実際に参加して、練習内容やクラブの雰囲気を確かめられる枠を残します。</p></div>
             </div>
             <p className="mt-5 text-sm font-bold text-emerald-200">募集人数・優先受付のルールは調整中です。決まり次第、このページでご案内します。</p>
-            <p className="mt-2 text-sm leading-6 text-white/65">継続参加の希望は、2028年度の入会を約束するものではありません。</p>
+            <p className="mt-2 text-sm leading-6 text-white/65">継続参加を希望されても、2028年度の入会が約束されるものではありません。</p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <CtaLink href="/schedule">開催予定を確認する</CtaLink>
@@ -162,12 +162,12 @@ export default function HomePage() {
                   <p className="mt-2 text-sm leading-6 text-white/55">スケジュールで日時・場所・練習内容を確認。定員や締切、必要な費用は各回の案内でお知らせします。</p>
                 </div>
                 <div className="bg-[#111317] p-5">
-                  <p className="text-xs font-black tracking-[0.14em] text-white/40">COUNSELING</p>
+                  <p className="text-xs font-black tracking-[0.14em] text-white/40">APPLICATION</p>
                   <h4 className="mt-1 font-bold">申込みの完了を確認</h4>
                   <p className="mt-2 text-sm leading-6 text-white/55">登録後は「クラブ予定・申込み」で参加日を選び、「申込み済み・参加確定」を確認してください。LINEでの相談だけでは予約は完了しません。</p>
                 </div>
                 <div className="bg-[#111317] p-5">
-                  <p className="text-xs font-black tracking-[0.14em] text-white/40">RECORD &amp; REVIEW</p>
+                  <p className="text-xs font-black tracking-[0.14em] text-white/40">PRACTICE</p>
                   <h4 className="mt-1 font-bold">仲間と練習する</h4>
                   <p className="mt-2 text-sm leading-6 text-white/55">いろいろな種目を楽しみながら、自分の課題にも取り組む。計測や準備も協力し合い、お互いの挑戦を応援します。</p>
                 </div>
@@ -220,7 +220,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="space-y-6 self-end text-sm font-semibold lg:col-span-4">
-              <ContactLine icon={MapPin}>山形県庄内地域（活動場所はアプリ案内）</ContactLine>
+              <ContactLine icon={MapPin}>山形県庄内地域（活動場所は開催ごとにご案内します）</ContactLine>
               <ContactLine icon={Mail}>shonaivaultex@gmail.com</ContactLine>
               <ContactLine icon={Phone}>入会前のご相談は公式LINEから</ContactLine>
             </div>
