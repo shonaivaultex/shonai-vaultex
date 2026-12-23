@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090a0c;
+  /* Brand palette (middle-ground proposal, 2026-12-23) */
+  --background: #0a1220; /* Deep Navy Black */
   --foreground: #f8fafc;
+  --navy: #0d1b2a; /* Midnight Navy */
+  --orange: #f26d21; /* Shonai Orange */
+  --green: #6baa4f; /* Wind Green */
+  --muted: #9aa7b8;
 }
 
 @theme inline {
@@ -23,12 +28,12 @@ body {
 }
 
 ::selection {
-  background: #f97316;
+  background: #f26d21;
   color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid #fb923c;
+  outline: 2px solid #f26d21;
   outline-offset: 4px;
 }
 
