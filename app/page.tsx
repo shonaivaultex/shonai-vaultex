@@ -7,7 +7,7 @@ import { ContactLine } from "./components/ui/ContactLine";
 import { CtaLink } from "./components/ui/CtaLink";
 import { SectionLabel } from "./components/ui/SectionLabel";
 const features = [
-  { icon: Trophy, title: "まずは、あなたを知ることから", text: "初めにカウンセリングを行い、好きなこと、挑戦したいこと、性格や傾向を理解するところから始めます。不安や生活のスケジュールも聞きながら、その人に合ったプランを一緒に考えます。" },
+  { icon: Trophy, title: "まずは、あなたを知ることから", text: "まずは公式LINEで、好きなこと、挑戦したいこと、今の不安や生活のスケジュールを聞かせてください。いただいた内容をもとに、その人に合った関わり方を一緒に考えます。じっくり話したい場合は、対面やオンラインでの面談もできます。" },
   { icon: Users, title: "仲間と一緒に成長する", text: "人数や練習内容に合わせて、ウォーミングアップにレクリエーションを取り入れます。準備や片付け、計測、動画撮影もできることを分担。自分のペースを大切にしながら、お互いを応援できる関係を育てます。" },
   { icon: Dumbbell, title: "根拠を知り、納得して取り組む", text: "コーチ陣の競技・指導経験に加え、測定データ、動作分析、論文などの研究知見から競技力の向上を支えます。練習の根拠と、まだ確かではないことも分けて伝え、選手が納得して取り組める指導を大切にします。" },
 ] as const;
@@ -83,7 +83,7 @@ export default function HomePage() {
               </div>
               <div className="rounded-xl border border-white/10 bg-black/20 p-4">
                 <span className="text-xs font-black tracking-[0.12em] text-orange-400">STEP 2</span>
-                <p className="mt-3 font-bold text-white">カウンセリングで一緒に考える</p>
+                <p className="mt-3 font-bold text-white">一緒に考える</p>
                 <p className="mt-2">目標が決まっていなくても大丈夫。生活や気持ちに合った始め方を、一緒に考えます。</p>
               </div>
               <div className="rounded-xl border border-white/10 bg-black/20 p-4">
