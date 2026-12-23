@@ -21,7 +21,7 @@ export function decodeAction(data: string, lineUserId: string, secret: string, n
     const actual = Buffer.from(mac, "base64url");
     if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) return null;
     const a = JSON.parse(Buffer.from(payload, "base64url").toString()) as RegistrationAction;
-    if (!["join", "cancel"].includes(a.mode) || !Number.isFinite(a.expires) || a.expires < now || a.expires > now + 31 * 60_000) return null;
+    if (!["join", "cancel"].includes(a.mode) || !Number.isFinite(a.expires) || a.expires < now || a.expires > now + 8 * 24 * 60 * 60_000) return null;
     if (a.athlete && !/^[0-9a-f-]{36}$/i.test(a.athlete)) return null;
     if (a.schedule && !/^\d+$/.test(a.schedule)) return null;
     if (a.page !== undefined && (!Number.isInteger(a.page) || a.page < 0 || a.page > 100)) return null;
