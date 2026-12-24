@@ -75,22 +75,20 @@ export default function HomePage() {
             <div id="how-to-join" className="mt-12 scroll-mt-24 rounded-2xl border border-white/10 bg-[#0c0d10] p-6 sm:p-10">
             <SectionLabel index="02-2">HOW TO START</SectionLabel>
             <h3 className="mt-3 text-2xl font-black tracking-[-0.03em] sm:text-3xl">参加までの流れ</h3>
-            <div className="mt-7 grid gap-4 text-sm leading-7 text-white/70 md:grid-cols-3">
-              <div className="rounded-xl border border-white/10 bg-black/20 p-4">
-                <span className="text-xs font-black tracking-[0.12em] text-orange-400">STEP 1</span>
-                <p className="mt-3 font-bold text-white">公式LINEで相談</p>
-                <p className="mt-2">入会前のご相談も受け付けています。挑戦したいことや、今の環境で困っていることを聞かせてください。</p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-black/20 p-4">
-                <span className="text-xs font-black tracking-[0.12em] text-orange-400">STEP 2</span>
-                <p className="mt-3 font-bold text-white">一緒に考える</p>
-                <p className="mt-2">目標が決まっていなくても大丈夫。生活や気持ちに合った始め方を、一緒に考えます。</p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-black/20 p-4">
-                <span className="text-xs font-black tracking-[0.12em] text-orange-400">STEP 3</span>
-                <p className="mt-3 font-bold text-white">登録後はマイページから申込み</p>
-                <p className="mt-2">コーチから登録方法をご案内します。登録後はマイページで参加日を選び、各回にお申し込みください。</p>
-              </div>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-white/60">参加は、公式LINEでの相談から始まります。登録方法は相談のうえでご案内しますので、まずは気軽にご連絡ください。</p>
+            <div className="mt-7 grid gap-4 text-sm leading-7 text-white/70 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                ["STEP 1", "公式LINEで相談", "入会前・参加前のご相談を受け付けています。挑戦したいことや、気になることを聞かせてください。未成年の方は、保護者の方と一緒にご相談ください。"],
+                ["STEP 2", "登録申請", "ご案内に沿ってLINEで認証し、必要事項を入力してください。承認後、マイページが使えるようになります。未成年の方は保護者のLINEで申請することもできます（保護者の同意が必要です）。"],
+                ["STEP 3", "開催案内を確認して参加申込み", "スケジュールで日時・場所・定員・申込締切・必要な実費を確認し、マイページからお申し込みください。「申込み済み・参加確定」の表示を確認して完了です。LINEでの相談だけでは予約は完了しません。"],
+                ["STEP 4", "当日参加", "持ち物や集合場所などは、各回の案内でお知らせします。案内を確認してご参加ください。"],
+              ].map(([step, title, body]) => (
+                <div key={step} className="rounded-xl border border-white/10 bg-black/20 p-4">
+                  <span className="text-xs font-black tracking-[0.12em] text-orange-400">{step}</span>
+                  <p className="mt-3 font-bold text-white">{title}</p>
+                  <p className="mt-2">{body}</p>
+                </div>
+              ))}
             </div>
             <CtaLink href="https://line.me/R/ti/p/@082fhyco" className="mt-8 inline-flex">参加・体験を相談する</CtaLink>
           </div>
@@ -154,28 +152,20 @@ export default function HomePage() {
           <div className="mt-8 grid items-stretch gap-8 lg:grid-cols-12">
             <div className="rounded-3xl border border-white/10 bg-[#111317] p-6 sm:p-8 lg:col-span-7">
               <p className="text-xs font-black tracking-[0.18em] text-orange-400">BEFORE YOU JOIN</p>
-              <h3 className="mt-2 text-xl font-black">参加前に確認すること</h3>
+              <h3 className="mt-2 text-xl font-black">参加までの流れ</h3>
               <div className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
-                <div className="bg-[#111317] p-5">
-                  <p className="text-xs font-black tracking-[0.14em] text-white/40">SESSION</p>
-                  <h4 className="mt-1 font-bold">開催案内を確認</h4>
-                  <p className="mt-2 text-sm leading-6 text-white/55">スケジュールで日時・場所・練習内容を確認。定員や締切、必要な費用は各回の案内でお知らせします。</p>
-                </div>
-                <div className="bg-[#111317] p-5">
-                  <p className="text-xs font-black tracking-[0.14em] text-white/40">APPLICATION</p>
-                  <h4 className="mt-1 font-bold">申込みの完了を確認</h4>
-                  <p className="mt-2 text-sm leading-6 text-white/55">登録後は「クラブ予定・申込み」で参加日を選び、「申込み済み・参加確定」を確認してください。LINEでの相談だけでは予約は完了しません。</p>
-                </div>
-                <div className="bg-[#111317] p-5">
-                  <p className="text-xs font-black tracking-[0.14em] text-white/40">PRACTICE</p>
-                  <h4 className="mt-1 font-bold">仲間と練習する</h4>
-                  <p className="mt-2 text-sm leading-6 text-white/55">いろいろな種目を楽しみながら、自分の課題にも取り組む。計測や準備も協力し合い、お互いの挑戦を応援します。</p>
-                </div>
-                <div className="bg-[#111317] p-5">
-                  <p className="text-xs font-black tracking-[0.14em] text-white/40">APP &amp; SUPPORT</p>
-                  <h4 className="mt-1 font-bold">使ってみた感想を伝える</h4>
-                  <p className="mt-2 text-sm leading-6 text-white/55">予定確認・参加申込みの分かりやすさを、実際の活動を通じて改善します。記録や動画などの利用は任意です。</p>
-                </div>
+                {[
+                  ["STEP 1", "公式LINEで相談", "まずは公式LINEで、挑戦したいことや気になることを聞かせてください。未成年の方は保護者の方と一緒にどうぞ。"],
+                  ["STEP 2", "登録申請", "ご案内に沿ってLINEで認証し、必要事項を入力。承認後、マイページが使えるようになります。"],
+                  ["STEP 3", "開催案内を確認して参加申込み", "日時・場所・定員・締切・実費を確認し、マイページから申込み。「申込み済み・参加確定」を確認してください。LINE相談だけでは予約は完了しません。"],
+                  ["STEP 4", "当日参加", "持ち物や集合場所などは各回の案内でお知らせします。"],
+                ].map(([step, title, body]) => (
+                  <div key={step} className="bg-[#111317] p-5">
+                    <p className="text-xs font-black tracking-[0.14em] text-orange-400">{step}</p>
+                    <h4 className="mt-1 font-bold">{title}</h4>
+                    <p className="mt-2 text-sm leading-6 text-white/55">{body}</p>
+                  </div>
+                ))}
               </div>
               <p className="mt-4 text-xs leading-6 text-white/60">2027年度の登録枠・体験枠の受付方法は準備中です。募集開始時に改めてご案内します。</p>
               <CtaLink href="#how-to-join" variant="outline" className="mt-4">初めての方：参加までの流れを見る</CtaLink>
