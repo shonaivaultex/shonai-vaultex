@@ -36,17 +36,17 @@ export default async function PublicSchedulePage() {
           <p className="text-xs font-black tracking-[0.22em] text-orange-400">PUBLIC SCHEDULE</p>
           <h1 className="mt-3 text-4xl font-black tracking-[-0.04em] sm:text-6xl">開催予定を見る</h1>
           <p className="mt-4 max-w-2xl leading-7 text-white/60">
-            一般の方もご覧いただける、今後6か月の活動予定です。ここは閲覧用です。登録済みの方はマイページの「クラブ予定・申込み」からお申し込みください。内容は変更になる場合があります。
+            今後6か月の予定です（閲覧用）。申込みはマイページの「クラブ予定・申込み」から。内容は変更になる場合があります。
           </p>
           <p className="mt-4 max-w-2xl leading-7 text-white/60">
-            2027年度はトライアル活動として土日中心・不定期で開催し、2028年度にクラブとして本格始動する予定です。
+            2027年度：土日中心・不定期のトライアル活動。2028年度：本格始動予定。
           </p>
         </header>
 
         <div className="mt-10 rounded-2xl border border-orange-400/25 bg-orange-400/[.06] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <div>
             <p className="flex items-center gap-2 text-sm font-black text-orange-300"><LockKeyhole size={17} />会員の方へ</p>
-            <p className="mt-2 text-sm leading-6 text-white/55">出欠回答・大会申込・個人予定はマイページで確認できます。</p>
+            <p className="mt-2 text-sm leading-6 text-white/55">出欠・大会申込・個人予定はマイページで。</p>
           </div>
           <Link href="/mypage/schedules" className="mt-4 inline-flex rounded-full bg-orange-500 px-5 py-3 text-xs font-black text-black transition hover:bg-orange-400 sm:mt-0">会員用スケジュール</Link>
         </div>
