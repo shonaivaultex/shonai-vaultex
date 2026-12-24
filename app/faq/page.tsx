@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { lineOfficialUrl } from "../components/site";
+import { Accordion } from "../components/Accordion";
 
 export const metadata: Metadata = {
   title: "よくある質問",
@@ -69,17 +70,9 @@ export default function FaqPage() {
 
         <div className="mt-12 space-y-4">
           {faqs.map((faq) => (
-            <section
-              key={faq.question}
-              className="rounded-2xl border border-white/10 bg-[#0d1b2a] px-6 py-6"
-            >
-              <h2 className="text-base font-black leading-7">
-                {faq.question}
-              </h2>
-              <p className="mt-3 text-sm leading-8 text-white/65">
-                {faq.answer}
-              </p>
-            </section>
+            <Accordion key={faq.question} variant="card" title={faq.question}>
+              <p className="text-sm leading-8 text-white/65">{faq.answer}</p>
+            </Accordion>
           ))}
         </div>
 
