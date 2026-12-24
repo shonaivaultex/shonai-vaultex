@@ -38,6 +38,9 @@ export default async function PublicSchedulePage() {
           <p className="mt-4 max-w-2xl leading-7 text-white/60">
             一般の方もご覧いただける、今後6か月の活動予定です。ここは閲覧用です。登録済みの方はマイページの「クラブ予定・申込み」からお申し込みください。内容は変更になる場合があります。
           </p>
+          <p className="mt-4 max-w-2xl leading-7 text-white/60">
+            2027年度はトライアル活動として土日中心・不定期で開催し、2028年度にクラブとして本格始動する予定です。
+          </p>
         </header>
 
         <div className="mt-10 rounded-2xl border border-orange-400/25 bg-orange-400/[.06] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
