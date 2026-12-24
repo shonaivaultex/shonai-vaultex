@@ -37,6 +37,7 @@ export default async function Join({searchParams}:{searchParams:Promise<{error?:
       <p>選手本人のLINEで認証し、必要事項を入力してください。承認後はLINEでログインできます。</p>
       <a className="block rounded-xl bg-green-700 p-4 text-center font-bold" href="/api/line/connect?mode=login&next=/join">LINEで認証して進む</a>
       <p className="text-sm text-white/70">認証の有効時間は15分です。連携済みの場合はそのままログインします。</p>
+      <p className="text-sm text-white/70">未成年の方は、保護者のLINEアカウントで認証して申請することもできます。その場合は選手本人の氏名・生年月日・学校・学年を入力してください。参加には保護者の同意が必要です。承認後は申請に使ったLINEアカウントでログインする形になります。</p>
     </> : pending && pending.error ? <p>申請状況を確認できません。再読み込みしてください。</p> : pending && pending.data ?
       <p>申請を受け付けました。管理者の承認後に「LINEでログイン」を押してください。</p> :
       <form action={apply} className="grid gap-4">

@@ -141,7 +141,7 @@ export default function HomePage() {
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
               { year: "2027", title: "試行期間", period: "2027年4月〜2028年3月", fee: "月会費無料", rows: [["開催", "土日中心・不定期（毎週開催ではありません）"], ["参加", "事前申込制・各回定員あり"], ["費用", "施設利用料・保険料などの必要な実費は別途案内"]] },
-              { year: "2028", title: "正式運営予定", period: "2028年4月〜", fee: "月額5,000円予定", rows: [["開催", "定期開催・平日セッションの拡充を予定"], ["参加", "内容をご確認いただき、改めて正式会員として登録"], ["費用", "会費・開催日・サービス内容は正式決定後に案内"]] },
+              { year: "2028", title: "正式運営予定", period: "2028年4月〜", fee: "月額 未定", rows: [["開催", "定期開催・平日セッションの拡充を予定"], ["参加", "内容をご確認いただき、改めて正式会員として登録"], ["費用", "月額は2027年度の活動状況をもとに算定予定。正式決定後に案内"]] },
             ].map((season) => <article key={season.year} className="rounded-3xl border border-orange-500/25 bg-[#111317] p-6 sm:p-8">
               <p className="text-xs font-black tracking-[0.18em] text-orange-400">{season.year} SEASON</p>
               <h3 className="mt-3 text-xl font-black">{season.title}</h3>
@@ -182,14 +182,9 @@ export default function HomePage() {
             </div>
             <div className="flex flex-col rounded-3xl border border-white/10 bg-[#111317] p-6 sm:p-8 lg:col-span-5">
               <p className="text-xs font-black tracking-[0.18em] text-orange-400">PERSONAL SESSION</p>
-              <h3 className="mt-2 text-xl font-black">パーソナル料金</h3>
-              <div className="mt-5 divide-y divide-white/10 border-y border-white/10 text-sm">
-                <div className="flex items-center justify-between gap-4 py-3"><span className="text-white/60">クラブ会員・60分</span><strong>4,000円</strong></div>
-                <div className="flex items-center justify-between gap-4 py-3"><span className="text-white/60">パーソナルのみ・60分</span><strong>6,000円</strong></div>
-                <div className="flex items-start justify-between gap-4 py-3"><span className="text-white/60">継続プラン</span><strong className="text-right leading-6">月2回 11,000円<br/>月4回 20,000円</strong></div>
-                <div className="flex items-center justify-between gap-4 py-3"><span className="text-white/60">初回体験</span><strong>3,000円</strong></div>
-              </div>
-              <p className="mt-4 text-xs leading-6 text-white/40">通常料金には個別指導と簡単なフィードバックを含みます。詳しい動画分析や個別メニュー作成は、内容を確認してご案内します。競技場利用料・出張費が必要な場合は別途お知らせします。</p>
+              <h3 className="mt-2 text-xl font-black">パーソナルセッション</h3>
+              <p className="mt-5 text-2xl font-black tracking-wide text-orange-400">Coming Soon</p>
+              <p className="mt-4 text-sm leading-7 text-white/60">一人ひとりの課題に合わせた個別指導を、追加予定です。内容・料金・開始時期は、準備が整い次第ご案内します。現在はまだ受け付けていません。</p>
               <CtaLink href="https://line.me/R/ti/p/@082fhyco" variant="outline" className="mt-5">参加・体験を相談する</CtaLink>
             </div>
           </div>
