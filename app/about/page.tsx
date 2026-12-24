@@ -5,16 +5,16 @@ import { CtaLink } from "../components/ui/CtaLink";
 import { SectionLabel } from "../components/ui/SectionLabel";
 
 const approaches = [
-  ["UNDERSTAND", "まず、あなたを知る", "公式LINEでの相談から始め、性格や考え方、競技経験、生活のリズムまで確認します。決められた型へ当てはめず、その人に合う目標と進み方を一緒に考えます。必要な場合は、対面やオンラインで直接お話しすることもできます。"],
-  ["CONNECT", "自然に輪へ入れる", "レクリエーションや共通の練習、準備・計測・動画撮影などを通して、初めてでも関わりやすい空気をつくります。一人で集中したい時間も大切にします。"],
-  ["IMPROVE", "感覚と根拠で伸ばす", "コーチ陣の競技・指導経験に、測定データ、動作分析、研究による知見を組み合わせます。曖昧にせず、本人が納得して取り組める指導を行います。"],
-  ["PREPARE", "安心して本番へ向かう", "否定的な言葉で動かすのではなく、試合までに必要な準備を一つずつ整えます。不安を小さくし、自分の力を発揮できる状態をつくります。"],
+  ["UNDERSTAND", "まず、あなたを知る", "公式LINEの相談から、経験や生活リズムを確認。型にはめず、合う目標と進み方を一緒に考えます。面談もできます。"],
+  ["CONNECT", "自然に輪へ入れる", "共通の練習や準備・計測を通して、初めてでも関わりやすく。一人の時間も大切にします。"],
+  ["IMPROVE", "感覚と根拠で伸ばす", "測定データや動作分析、研究知見を組み合わせ、納得して取り組める指導を。"],
+  ["PREPARE", "安心して本番へ向かう", "否定ではなく、必要な準備を一つずつ。不安を小さくして本番へ。"],
 ] as const;
 
 const stages = [
-  ["JUNIOR", "小学生", "楽しみながら、可能性に出会う。", "いろいろな種目を体験し、好きなことや得意な動きを見つけます。成長を長く記録に残し、自分の変化を知る力も育てます。"],
-  ["YOUTH", "中学生・高校生", "環境を理由に、諦めなくていい。", "学校の環境が合わない時も、競技を続けられる選択肢をつくります。根拠のある説明と対話を通して、納得できる成長を支えます。"],
-  ["ELITE / MASTERS", "大学生・一般", "生活に合う形で、続けていく。", "時間、場所、一緒に取り組む仲間が見つからないという悩みに向き合います。競技力向上から健康づくりまで、目的に合う関わり方を選べます。"],
+  ["JUNIOR", "小学生", "楽しみながら、可能性に出会う。", "いろいろな種目を体験し、好きと得意を見つける。成長も記録に残します。"],
+  ["YOUTH", "中学生・高校生", "環境を理由に、諦めなくていい。", "学校の環境が合わなくても続けられる選択肢を。対話と根拠で成長を支えます。"],
+  ["ELITE / MASTERS", "大学生・一般", "生活に合う形で、続けていく。", "競技力向上から健康づくりまで、目的に合う関わり方を選べます。"],
 ] as const;
 
 export default function AboutPage() {
@@ -47,8 +47,8 @@ export default function AboutPage() {
           <div className="lg:col-span-8">
             <h2 className="max-w-4xl text-4xl font-black leading-[1.08] tracking-[-0.05em] sm:text-5xl md:text-6xl">合わない環境で、<br /><span className="text-orange-500">好きな競技まで嫌いにしない。</span></h2>
             <div className="mt-10 max-w-3xl space-y-6 text-base leading-8 text-white/65 sm:text-lg">
-              <p>学校やクラブへ入ってみたら、思っていた環境と違った。すでにできている輪へ入りづらい。指導に納得できない。でも、競技は続けたい。</p>
-              <p>SHONAI VAULTEXは、そんな人が自分のペースで挑戦を続けられる総合陸上クラブです。誰もが自分らしくいられ、さまざまな体験を通して、やりたいことや自分の可能性に出会える環境をつくります。</p>
+              <p>環境が合わない、輪に入りづらい。でも、競技は続けたい。</p>
+              <p>SHONAI VAULTEXは、自分のペースで挑戦を続けられる総合陸上クラブです。</p>
             </div>
           </div>
         </motion.div>
@@ -59,7 +59,7 @@ export default function AboutPage() {
           <SectionLabel>HOW WE COACH</SectionLabel>
           <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
             <h2 className="text-4xl font-black leading-[1.08] tracking-[-0.05em] sm:text-5xl md:text-6xl lg:col-span-8">一人ひとりを知ることから、<br /><span className="text-orange-500">すべてが始まる。</span></h2>
-            <p className="max-w-md text-sm leading-7 text-white/55 lg:col-span-4">全員に同じ答えを当てはめません。本人の感覚と対話を起点に、必要な方法を組み合わせます。</p>
+            <p className="max-w-md text-sm leading-7 text-white/55 lg:col-span-4">全員に同じ答えは当てはめません。対話を起点に方法を組み合わせます。</p>
           </div>
           <div className="mt-14 grid gap-4 md:grid-cols-2">
             {approaches.map(([label, title, text], index) => <article key={label} className="rounded-3xl border border-white/10 bg-black/20 p-7 sm:p-9"><div className="flex justify-between"><p className="text-xs font-black tracking-[.22em] text-orange-500">{label}</p><span className="text-xs font-black text-white/25">0{index + 1}</span></div><h3 className="mt-8 text-2xl font-black sm:text-3xl">{title}</h3><p className="mt-5 text-sm leading-7 text-white/60">{text}</p></article>)}

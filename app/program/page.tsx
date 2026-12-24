@@ -30,15 +30,15 @@ export default function ProgramIndexPage() {
         <div className="relative mx-auto max-w-7xl animate-[fade-up_.55s_ease-out_both]">
           <SectionLabel>ATHLETE CATEGORY</SectionLabel>
           <h1 className="mt-7 text-5xl font-black leading-[0.9] tracking-[-0.06em] sm:text-7xl md:text-8xl lg:text-9xl">YOUR GOAL<br /><span className="text-orange-500">COMES FIRST.</span></h1>
-          <p className="mt-8 max-w-2xl text-lg font-bold leading-relaxed text-white/75 sm:text-xl">クラスに人を当てはめるのではなく、まず本人の目標から始めます。</p>
+          <p className="mt-8 max-w-2xl text-lg font-bold leading-relaxed text-white/75 sm:text-xl">まず本人の目標から始めます。</p>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
         <div className="mb-10 max-w-3xl rounded-2xl border border-orange-500/25 bg-orange-500/[.05] p-6">
           <p className="text-xs font-black tracking-[0.2em] text-orange-400">ABOUT ATHLETE CATEGORY</p>
-          <p className="mt-3 text-sm leading-7 text-white/65">JUNIOR / YOUTH / ELITE / MASTERSは、CONTROL TEST条件・安全管理・ランキング・SESSION参加条件などを適切に運用するための年代カテゴリーです。所属先や上下関係、昇格制度を表すものではありません。</p>
-          <p className="mt-3 text-sm leading-7 text-white/65">なお、2027年度のトライアル活動は中学生以上が対象です。JUNIOR（小学生）向けの定期コースは今回の募集対象には含みません。今後の開催については、体制が整い次第ご案内します。</p>
+          <p className="mt-3 text-sm leading-7 text-white/65">カテゴリーは年代の区分です。上下関係や昇格制度ではありません。</p>
+          <p className="mt-3 text-sm leading-7 text-white/65">2027年度トライアルは中学生以上が対象。JUNIOR（小学生）定期コースは募集対象外です。</p>
         </div>
         <p className="mb-6 text-xs font-black tracking-[0.28em] text-white/45">{programs.length.toString().padStart(2, "0")} CATEGORIES</p>
         <div className="border-y border-white/10">

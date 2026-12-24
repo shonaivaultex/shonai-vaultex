@@ -69,7 +69,7 @@ export default async function PlayersPage() {
               公開していきます。
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-8 text-white/65">
-              SHONAI VAULTEXは2027年度にトライアル活動を開催予定です。土日中心・事前申込制で、月会費無料（施設利用料などの実費は別途）です。まずは参加・体験のご相談からどうぞ。
+              2027年度トライアル開催予定。中学生以上・土日中心・事前申込制・月会費無料（実費別途）。まずは相談からどうぞ。
             </p>
             <a
               href={lineOfficialUrl}
