@@ -32,7 +32,14 @@ export default async function Join({searchParams}:{searchParams:Promise<{error?:
   const input = "block w-full mt-1 rounded-xl border border-white/20 bg-zinc-900 p-3";
   return <main className="mx-auto max-w-md space-y-5 px-5 py-12 text-white">
     <p className="text-xs font-bold tracking-widest text-orange-400">SHONAI VAULTEX</p>
-    <h1 className="text-2xl font-bold">LINEで入会申請</h1>
+    <h1 className="text-2xl font-bold">参加までの流れ</h1>
+    <ol className="space-y-3 text-sm leading-6">
+      <li className="rounded-xl border border-white/10 p-4"><span className="text-xs font-black tracking-widest text-orange-400">STEP 1</span><p className="mt-1 font-bold">公式LINEで相談</p><p className="mt-1 text-white/70">まずは<a className="text-orange-300 underline" href="https://line.me/R/ti/p/@082fhyco">公式LINE</a>で、挑戦したいことや気になることを聞かせてください。未成年の方は、保護者の方と一緒にご相談ください。</p></li>
+      <li className="rounded-xl border border-orange-500/40 bg-orange-500/5 p-4"><span className="text-xs font-black tracking-widest text-orange-400">STEP 2</span><p className="mt-1 font-bold">登録申請（このページ）</p><p className="mt-1 text-white/70">ご案内に沿ってLINEで認証し、必要事項を入力してください。承認後、マイページが使えるようになります。</p></li>
+      <li className="rounded-xl border border-white/10 p-4"><span className="text-xs font-black tracking-widest text-orange-400">STEP 3</span><p className="mt-1 font-bold">開催案内を確認して参加申込み</p><p className="mt-1 text-white/70">日時・場所・定員・申込締切・必要な実費を確認し、マイページからお申し込みください。「申込み済み・参加確定」の表示を確認して完了です。LINEでの相談だけでは予約は完了しません。</p></li>
+      <li className="rounded-xl border border-white/10 p-4"><span className="text-xs font-black tracking-widest text-orange-400">STEP 4</span><p className="mt-1 font-bold">当日参加</p><p className="mt-1 text-white/70">持ち物や集合場所などは、各回の案内でお知らせします。</p></li>
+    </ol>
+    <h2 className="pt-2 text-lg font-bold">STEP 2：LINEで登録申請</h2>
     {!id ? <>
       <p>選手本人のLINEで認証し、必要事項を入力してください。承認後はLINEでログインできます。</p>
       <a className="block rounded-xl bg-green-700 p-4 text-center font-bold" href="/api/line/connect?mode=login&next=/join">LINEで認証して進む</a>
