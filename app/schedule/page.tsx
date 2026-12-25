@@ -33,7 +33,7 @@ export default async function PublicSchedulePage() {
     <main className="min-h-screen bg-[#090a0c] px-5 pb-24 pt-32 text-white sm:px-8">
       <div className="mx-auto max-w-5xl">
         <header className="border-l-2 border-orange-500 pl-5">
-          <p className="text-xs font-black tracking-[0.22em] text-orange-400">PUBLIC SCHEDULE</p>
+          <p className="text-xs font-black tracking-[0.22em] text-orange-400">PUBLIC SCHEDULE｜公開スケジュール</p>
           <h1 className="mt-3 text-4xl font-black tracking-[-0.04em] sm:text-6xl">開催予定を見る</h1>
           <p className="mt-4 max-w-2xl leading-7 text-white/60">
             今後6か月の予定です（閲覧用）。申込みはマイページの「クラブ予定・申込み」から。内容は変更になる場合があります。

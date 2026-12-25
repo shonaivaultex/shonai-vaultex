@@ -35,7 +35,7 @@ export default function AboutPage() {
         <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#090a0c]/95 via-[#090a0c]/55 to-transparent md:w-4/5" />
         <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-orange-500 via-orange-500 to-transparent" />
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 32 }} animate={reduceMotion ? undefined : { opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="relative mx-auto w-full max-w-7xl px-6 pb-20 pt-40 sm:px-10 md:pb-28 lg:px-12">
-          <SectionLabel>ABOUT SHONAI VAULTEX</SectionLabel>
+          <SectionLabel>ABOUT SHONAI VAULTEX｜クラブについて</SectionLabel>
           <h1 className="mt-7 max-w-5xl text-5xl font-black leading-[0.94] tracking-[-0.06em] sm:text-7xl md:text-8xl">A PLACE TO<br /><span className="text-orange-500">KEEP GOING.</span></h1>
           <p className="mt-8 max-w-2xl text-xl font-black leading-relaxed sm:text-2xl">やりたい競技を、<br className="sm:hidden" />諦めなくていい場所へ。</p>
         </motion.div>
@@ -43,7 +43,7 @@ export default function AboutPage() {
 
       <section className="border-b border-white/10 py-24 sm:py-32">
         <motion.div {...reveal} className="mx-auto grid max-w-7xl gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-20 lg:px-12">
-          <div className="lg:col-span-4"><SectionLabel>WHY WE EXIST</SectionLabel></div>
+          <div className="lg:col-span-4"><SectionLabel>WHY WE EXIST｜目指す場所</SectionLabel></div>
           <div className="lg:col-span-8">
             <h2 className="max-w-4xl text-4xl font-black leading-[1.08] tracking-[-0.05em] sm:text-5xl md:text-6xl">合わない環境で、<br /><span className="text-orange-500">好きな競技まで嫌いにしない。</span></h2>
             <div className="mt-10 max-w-3xl space-y-6 text-base leading-8 text-white/65 sm:text-lg">
@@ -56,7 +56,7 @@ export default function AboutPage() {
 
       <section className="bg-[#0d0f12] py-24 sm:py-32">
         <motion.div {...reveal} className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-          <SectionLabel>HOW WE COACH</SectionLabel>
+          <SectionLabel>HOW WE COACH｜指導の方針</SectionLabel>
           <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
             <h2 className="text-4xl font-black leading-[1.08] tracking-[-0.05em] sm:text-5xl md:text-6xl lg:col-span-8">一人ひとりを知ることから、<br /><span className="text-orange-500">すべてが始まる。</span></h2>
             <p className="max-w-md text-sm leading-7 text-white/55 lg:col-span-4">全員に同じ答えは当てはめません。対話を起点に方法を組み合わせます。</p>
@@ -69,7 +69,7 @@ export default function AboutPage() {
 
       <section className="border-y border-white/10 py-24 sm:py-32">
         <motion.div {...reveal} className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-          <SectionLabel>FOR EVERY STAGE</SectionLabel>
+          <SectionLabel>FOR EVERY STAGE｜年代ごとの関わり方</SectionLabel>
           <h2 className="mt-7 text-4xl font-black tracking-[-0.05em] sm:text-5xl md:text-6xl">年齢ではなく、<br /><span className="text-orange-500">今の目的から考える。</span></h2>
           <div className="mt-14 grid gap-4 lg:grid-cols-3">
             {stages.map(([label, title, headline, text]) => <article key={label} className="flex min-h-[22rem] flex-col border border-white/10 bg-[#0d0f12] p-7 sm:p-8"><p className="text-xs font-black tracking-[.22em] text-orange-500">{label}</p><h3 className="mt-4 text-xl font-black">{title}</h3><p className="mt-auto pt-12 text-2xl font-black leading-snug">{headline}</p><p className="mt-5 text-sm leading-7 text-white/55">{text}</p></article>)}
@@ -80,14 +80,14 @@ export default function AboutPage() {
 
       <section className="bg-[#0d0f12] py-24 sm:py-32">
         <motion.div {...reveal} className="mx-auto grid max-w-7xl gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:gap-20 lg:px-12">
-          <div className="lg:col-span-4"><SectionLabel>OUR PROMISE</SectionLabel></div>
+          <div className="lg:col-span-4"><SectionLabel>OUR PROMISE｜大切にしていること</SectionLabel></div>
           <div className="lg:col-span-8"><h2 className="text-4xl font-black leading-[1.08] tracking-[-0.05em] sm:text-5xl md:text-6xl">否定しない。<br />曖昧にしない。<br /><span className="text-orange-500">一人にしない。</span></h2><p className="mt-9 max-w-2xl text-base leading-8 text-white/65 sm:text-lg">コーチが一方的に正解を押し付けるのではなく、本人の言葉を聞き、根拠を伝え、納得できる道を一緒に選びます。仲間と協力する時間と、自分自身に向き合う時間の両方を大切にします。</p></div>
         </motion.div>
       </section>
 
       <section className="border-t border-white/10 py-24 sm:py-32">
         <motion.div {...reveal} className="mx-auto grid max-w-7xl gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:gap-20 lg:px-12">
-          <div className="lg:col-span-4"><SectionLabel>MESSAGE</SectionLabel><p className="mt-6 text-sm font-bold tracking-[.14em] text-white/45">代表コーチの思い</p></div>
+          <div className="lg:col-span-4"><SectionLabel>MESSAGE｜代表メッセージ</SectionLabel><p className="mt-6 text-sm font-bold tracking-[.14em] text-white/45">代表コーチの思い</p></div>
           <div className="lg:col-span-8">
             <blockquote className="text-3xl font-black leading-[1.25] tracking-[-0.04em] sm:text-4xl md:text-5xl">「できるかどうか」ではなく、<br /><span className="text-orange-500">「やってみたい」</span>から始めよう。</blockquote>
             <div className="mt-10 max-w-2xl space-y-5 text-base leading-8 text-white/65"><p>私自身、小学生の頃から自分の記録や成長を残せていたら、もっと自分を知ることができたと思っています。そして、競技を続けたくても、身近な環境が合わないことで諦めてしまう人も見てきました。</p><p>だからVAULTEXを、誰もが自分に合う関わり方を見つけ、安心して挑戦を続けられる場所にしたい。競技を通して得た経験が、人生を少し豊かにする。そんな時間を、コーチ陣と仲間と一緒につくっていきます。</p></div>
@@ -99,7 +99,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-orange-500 py-24 text-[#090a0c] sm:py-32">
         <div className="pointer-events-none absolute -right-4 -top-16 text-[10rem] font-black leading-none text-black/10 sm:text-[16rem]">START</div>
         <motion.div {...reveal} className="relative mx-auto grid max-w-7xl gap-10 px-6 sm:px-10 md:grid-cols-[1fr_auto] md:items-end lg:px-12">
-          <div><p className="text-xs font-black tracking-[.28em]">YOUR FIRST STEP</p><h2 className="mt-5 text-4xl font-black sm:text-5xl md:text-6xl">まずは、公式LINEから。</h2><p className="mt-5 max-w-xl text-sm font-bold leading-7 text-black/65">入会を決めていなくても大丈夫です。学年・種目・やりたいことや今困っていることを、公式LINEでそのままお聞かせください。内容を確認して、こちらから返信します。</p></div>
+          <div><p className="text-xs font-black tracking-[.28em]">YOUR FIRST STEP｜はじめの一歩</p><h2 className="mt-5 text-4xl font-black sm:text-5xl md:text-6xl">まずは、公式LINEから。</h2><p className="mt-5 max-w-xl text-sm font-bold leading-7 text-black/65">入会を決めていなくても大丈夫です。学年・種目・やりたいことや今困っていることを、公式LINEでそのままお聞かせください。内容を確認して、こちらから返信します。</p></div>
           <div className="flex flex-col gap-3 sm:flex-row"><CtaLink href="https://line.me/R/ti/p/@082fhyco" variant="outline">公式LINEで相談する</CtaLink><CtaLink href="/schedule" variant="outline">スケジュールを見る</CtaLink></div>
         </motion.div>
       </section>

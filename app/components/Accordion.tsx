@@ -7,6 +7,7 @@ type AccordionProps = {
   index?: string;
   label?: string;
   title: ReactNode;
+  subtitle?: string;
   defaultOpen?: boolean;
   variant?: "section" | "card";
   tone?: "dark" | "light";
@@ -19,6 +20,7 @@ export function Accordion({
   index,
   label,
   title,
+  subtitle,
   defaultOpen = false,
   variant = "section",
   tone = "dark",
@@ -98,6 +100,11 @@ export function Accordion({
               <span className="mt-3 block text-3xl font-black tracking-[-0.045em] sm:text-5xl">
                 {title}
               </span>
+              {subtitle && (
+                <span className={`mt-2 block text-sm font-bold tracking-wide ${tone === "light" ? "text-black/60" : "text-white/55"}`}>
+                  {subtitle}
+                </span>
+              )}
             </span>
             {icon}
           </button>
