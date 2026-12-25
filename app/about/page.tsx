@@ -75,7 +75,7 @@ export default function AboutPage() {
         <Accordion index="02" label="THE NAME" title={<span className="text-3xl font-black tracking-[-0.04em] sm:text-5xl">VAULT × VORTEX.</span>} subtitle="名前の由来">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-20">
             <p className="text-2xl font-black leading-snug lg:col-span-5">「VAULT（跳躍）」と<br />「VORTEX（渦・旋風）」を<br /><span className="text-orange-500">組み合わせた名前です。</span></p>
-            <p className="max-w-2xl text-base leading-8 text-white/65 sm:text-lg lg:col-span-7">選手・指導者・保護者・地域企業を巻き込み、庄内に新たな旋風を起こしたい。そんな思いを込めています。</p>
+            <p className="max-w-2xl text-base leading-8 text-white/65 sm:text-lg lg:col-span-7">選手・指導者・保護者・地域企業を巻き込み、庄内に新たな旋風を起こしたい。そんな思いを込めています。我々コーチ陣も競技者として先陣を切って、周りを巻き込みながら庄内を盛り上げます。</p>
           </div>
         </Accordion>
       </section>
