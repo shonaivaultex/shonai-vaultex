@@ -15,3 +15,4 @@ export const primaryNavigation = siteNavigation.filter(
 );
 
 export const lineOfficialUrl = "https://line.me/R/ti/p/@082fhyco";
+// Navigation labels show English with a Japanese subtitle for clarity.
