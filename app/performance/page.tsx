@@ -13,6 +13,7 @@ import CompetitionDetailEditor from "@/app/components/CompetitionDetailEditor";
 import { BarAttemptEditor, CombinedEventEditor } from "@/app/components/AdvancedPerformanceEditor";
 import { barSummary, combinedEventCoefficients, type AdvancedPerformanceDetails, type BarHeightRow, type CombinedEventResult } from "@/lib/advanced-performance-details";
 import { mergePerformanceFields } from "@/lib/performance-record-merge";
+import { schoolGradeOptions } from "@/lib/school-grades";
 
 function today() {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" });
@@ -35,6 +36,7 @@ function PerformanceForm() {
   const [value, setValue] = useState("");
   const [windSpeed, setWindSpeed] = useState("");
   const [date, setDate] = useState(initialDate);
+  const [schoolGrade, setSchoolGrade] = useState("");
   const [awarenessTags, setAwarenessTags] = useState<string[]>([]);
   const [awarenessNote, setAwarenessNote] = useState("");
   const [video, setVideo] = useState<File | null>(null);
@@ -253,6 +255,8 @@ function PerformanceForm() {
         value: numericValue,
         wind_speed: needsWind ? numericWind : null,
         date,
+        school_grade: kind === "control-test" ? null : schoolGrade || null,
+        school_grade_source: kind !== "control-test" && schoolGrade ? "本人入力" : null,
         record_kind: kind,
         awareness_category: recordOnly ? null : awarenessTags[0] || null,
         awareness_categories: recordOnly ? null : awarenessTags.length ? awarenessTags : null,
@@ -263,7 +267,7 @@ function PerformanceForm() {
       const { data: existingRecord, error: lookupError } = kind === "control-test"
         ? { data: null, error: null }
         : await supabase.from("performance_records")
-          .select("id, awareness_category, awareness_categories, awareness_note, video_path, wind_speed, advanced_details")
+          .select("id, awareness_category, awareness_categories, awareness_note, video_path, wind_speed, advanced_details, school_grade, school_grade_source")
           .eq("user_id", user.id).eq("category", category).eq("record_kind", kind).eq("date", date).eq("value", numericValue).maybeSingle();
       if (lookupError) throw lookupError;
       const saveQuery = existingRecord
@@ -411,6 +415,19 @@ function PerformanceForm() {
                 className="mt-3 w-full rounded-xl border border-white/15 bg-[#101216] px-4 py-4 text-white outline-none transition focus:border-orange-500"
               />
             </label>
+
+            {kind !== "control-test" ? <label className="block">
+              <span className="text-sm font-bold text-white">記録当時の学年 <span className="text-white/40">（任意）</span></span>
+              <select
+                value={schoolGrade}
+                onChange={(event) => setSchoolGrade(event.target.value)}
+                className="mt-3 w-full rounded-xl border border-white/15 bg-[#101216] px-4 py-4 text-white outline-none transition focus:border-orange-500"
+              >
+                <option value="">不明・社会人</option>
+                {schoolGradeOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+              </select>
+              <span className="mt-2 block text-xs leading-5 text-white/40">学年別ランキングに反映されます。過去の記録を入力するときは、その記録を出した当時の学年を選んでください。</span>
+            </label> : null}
 
             <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.05] p-4">
               <button
