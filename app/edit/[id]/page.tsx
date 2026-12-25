@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase-browser";
@@ -18,6 +18,7 @@ import {
 } from "@/lib/performance-awareness";
 import AwarenessTagSelector from "@/app/components/AwarenessTagSelector";
 import { controlTestByCode } from "@/lib/control-test";
+import { schoolGradeOptions } from "@/lib/school-grades";
 
 export default function EditPerformancePage() {
   const router = useRouter();
@@ -28,6 +29,9 @@ export default function EditPerformancePage() {
   const [value, setValue] = useState("");
   const [windSpeed, setWindSpeed] = useState("");
   const [date, setDate] = useState("");
+  const [schoolGrade, setSchoolGrade] = useState("");
+  const initialSchoolGrade = useRef("");
+  const initialSchoolGradeSource = useRef<string | null>(null);
   const [recordKind, setRecordKind] = useState<PerformanceKind>("control-test");
   const [awarenessTags, setAwarenessTags] = useState<string[]>([]);
   const [awarenessNote, setAwarenessNote] = useState("");
@@ -51,7 +55,7 @@ export default function EditPerformancePage() {
       const { data, error } = await supabase
         .from("performance_records")
         .select(
-          "category, value, wind_speed, date, record_kind, awareness_category, awareness_categories, awareness_note, video_path",
+          "category, value, wind_speed, date, record_kind, awareness_category, awareness_categories, awareness_note, video_path, school_grade, school_grade_source",
         )
         .eq("id", id)
         .single();
@@ -66,6 +70,9 @@ export default function EditPerformancePage() {
       setValue(String(data.value ?? ""));
       setWindSpeed(data.wind_speed === null || data.wind_speed === undefined ? "" : String(data.wind_speed));
       setDate(data.date ?? "");
+      setSchoolGrade(data.school_grade ?? "");
+      initialSchoolGrade.current = data.school_grade ?? "";
+      initialSchoolGradeSource.current = data.school_grade_source ?? null;
       setRecordKind(
         data.record_kind ??
           performanceEvents.find((event) => event.name === data.category)
@@ -148,6 +155,12 @@ export default function EditPerformancePage() {
         value,
         wind_speed: isWindAffectedEvent(category) ? numericWind : null,
         date,
+        school_grade: recordKind === "control-test" ? null : schoolGrade || null,
+        school_grade_source: recordKind === "control-test" || !schoolGrade
+          ? null
+          : schoolGrade === initialSchoolGrade.current
+            ? initialSchoolGradeSource.current
+            : "本人入力",
         record_kind: recordKind,
         awareness_category: awarenessTags[0] || null,
         awareness_categories: awarenessTags.length ? awarenessTags : null,
@@ -455,6 +468,33 @@ export default function EditPerformancePage() {
               className="w-full rounded-xl border border-zinc-700 bg-[#111] px-4 py-3 text-white outline-none transition [color-scheme:dark] focus:border-[#ff7a00] focus:ring-2 focus:ring-[#ff7a00]/30"
             />
           </div>
+
+          {recordKind !== "control-test" && (
+            <div>
+              <label
+                htmlFor="school-grade"
+                className="mb-2 block text-sm font-bold text-zinc-200"
+              >
+                記録当時の学年（任意）
+              </label>
+              <select
+                id="school-grade"
+                value={schoolGrade}
+                onChange={(event) => setSchoolGrade(event.target.value)}
+                className="w-full rounded-xl border border-zinc-700 bg-[#111] px-4 py-3 text-white outline-none focus:border-[#ff7a00] focus:ring-2 focus:ring-[#ff7a00]/30"
+              >
+                <option value="" className="bg-[#111]">不明・社会人</option>
+                {schoolGradeOptions.map((option) => (
+                  <option key={option} value={option} className="bg-[#111]">
+                    {option}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-2 text-xs leading-5 text-zinc-500">
+                学年別ランキングに反映されます。その記録を出した当時の学年を選んでください。
+              </p>
+            </div>
+          )}
 
           <button
             type="submit"
