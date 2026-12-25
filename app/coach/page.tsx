@@ -6,15 +6,13 @@ const coaches = [
     name: "宮内 勝史",
     display: "COACHES",
     role: "HEAD COACH",
-    roleJa: "代表コーチ",
     image: "/coach-large.jpg",
     href: "/coach/masashi-miyauchi",
     specialty: ["走幅跳", "短距離", "投てき"],
   },
   {
-    name: "Coming Soon（準備中）",
+    name: "Coming Soon",
     role: "ASSISTANT COACH",
-    roleJa: "アシスタントコーチ",
     image: "/coming-soon.jpg",
     href: "#",
     specialty: [],
@@ -35,14 +33,13 @@ export default function CoachPage() {
   </p>
 
   <p className="text-sm font-black tracking-[0.35em] text-orange-500">
-    COACHES<span className="ml-3 tracking-normal text-white/55">コーチ紹介</span>
+    COACHES
   </p>
 
   <h1 className="mt-6 text-5xl font-black leading-none tracking-[-0.06em] sm:text-7xl">
     Beyond
     <br />
     Coaching.
-    <span className="mt-3 block text-base font-bold tracking-normal text-white/55 sm:text-lg">指導の、その先へ。</span>
   </h1>
 
   <p className="mt-8 max-w-2xl text-lg leading-9 text-white/60">
@@ -88,7 +85,7 @@ export default function CoachPage() {
               <div className="p-8">
 
                 <p className="text-sm font-black tracking-[0.3em] text-orange-500">
-                  {coach.role}<span className="ml-3 tracking-normal text-white/50">{coach.roleJa}</span>
+                  {coach.role}
                 </p>
 
 
@@ -112,7 +109,7 @@ export default function CoachPage() {
                 <div className="flex items-center justify-between p-8">
 
   <p className="font-bold tracking-[0.15em] text-white/70 transition-all duration-300 group-hover:text-orange-400">
-    プロフィールを見る
+    VIEW PROFILE
   </p>
 
   <span className="text-2xl text-orange-500 transition-all duration-300 group-hover:translate-x-2">

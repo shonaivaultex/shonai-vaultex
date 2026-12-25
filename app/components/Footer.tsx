@@ -11,7 +11,7 @@ export default function Footer() {
             <span className="block text-lg font-black tracking-[0.16em]">SHONAI</span>
             <span className="block text-sm font-black tracking-[0.28em] text-orange-500">VAULTEX</span>
           </Link>
-          <p className="mt-4 text-xs leading-6 text-white/45">ATHLETICS CLUB / SHONAI, YAMAGATA<span className="ml-2">山形・庄内の陸上クラブ</span></p>
+          <p className="mt-4 text-xs leading-6 text-white/45">ATHLETICS CLUB / SHONAI, YAMAGATA</p>
           <p className="mt-4 max-w-xs text-sm leading-7 text-white/55">
   庄内から、全国へ。
   <br />
@@ -26,7 +26,7 @@ export default function Footer() {
               href={item.href}
               className="text-xs font-bold tracking-[0.1em] text-white/65 transition-colors hover:text-orange-500"
             >
-              {item.label}<span className="ml-2 text-white/45">{item.ja}</span>
+              {item.label}
             </Link>
           ))}
           <Link
@@ -61,7 +61,7 @@ export default function Footer() {
   rel="noopener noreferrer"
   className="flex items-center gap-1 text-xs font-bold tracking-[0.1em] text-white/65 transition-colors hover:text-orange-500"
 >
-  INSTAGRAM<span className="text-white/45">インスタグラム</span> <ArrowUpRight size={14} />
+  INSTAGRAM <ArrowUpRight size={14} />
 </a>
         </nav>
       </div>
