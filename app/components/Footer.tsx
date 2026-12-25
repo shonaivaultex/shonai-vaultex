@@ -56,7 +56,7 @@ export default function Footer() {
             参加・体験を相談する <ArrowUpRight aria-hidden="true" size={14} />
           </a>
           <a
-  href="https://www.instagram.com/"
+  href="https://www.instagram.com/shonaivaultex/"
   target="_blank"
   rel="noopener noreferrer"
   className="flex items-center gap-1 text-xs font-bold tracking-[0.1em] text-white/65 transition-colors hover:text-orange-500"
