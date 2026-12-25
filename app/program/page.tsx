@@ -38,7 +38,7 @@ export default function ProgramIndexPage() {
         <div className="mb-10 max-w-3xl rounded-2xl border border-orange-500/25 bg-orange-500/[.05] p-6">
           <p className="text-xs font-black tracking-[0.2em] text-orange-400">ABOUT ATHLETE CATEGORY｜カテゴリーについて</p>
           <p className="mt-3 text-sm leading-7 text-white/65">カテゴリーは年代の区分です。上下関係や昇格制度ではありません。</p>
-          <p className="mt-3 text-sm leading-7 text-white/65">2027年度トライアルは中学生以上が対象。JUNIOR（小学生）定期コースは募集対象外です。</p>
+          <p className="mt-3 text-sm leading-7 text-white/65">2027年度トライアルは中学生以上が対象で、月会費なし・参加費500円／回（初回体験は無料）です。JUNIOR（小学生）定期コースは募集対象外です。</p>
         </div>
         <p className="mb-6 text-xs font-black tracking-[0.28em] text-white/45">{programs.length.toString().padStart(2, "0")} CATEGORIES｜カテゴリー一覧</p>
         <div className="border-y border-white/10">

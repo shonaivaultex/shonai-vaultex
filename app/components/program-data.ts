@@ -21,7 +21,7 @@ export const programs: Program[] = [
     slug: "junior", number: "01", name: "JUNIOR", englishTitle: "Junior Athlete", audience: "小学4〜6年生対象",
     heroTitle: "FIND YOUR SPARK.", lead: "いろいろな体験から、好きなことを見つける。\n小さな挑戦も、未来につながる記録に。",
     description: "走る・跳ぶ・投げる体験から、好きと得意を見つけます。記録や動画で成長も残します。",
-    price: "月額 未定", priceNote: "2027年度の活動状況をもとに算定予定",
+    price: "月謝 未定", priceNote: "2028年度正式運営から月謝制（参加費なし）。月謝は2027年度の活動状況をもとに算定予定",
     highlights: [
       { title: "走る・跳ぶ・投げる基礎", description: "基礎運動能力を楽しく伸ばします。" },
       { title: "成長を記録に残す", description: "記録や動画を残し、自分の変化を見つけます。" },
@@ -50,7 +50,7 @@ export const programs: Program[] = [
     slug: "youth", number: "02", name: "YOUTH", englishTitle: "Performance", audience: "中学生〜高校生対象",
     heroTitle: "YOUR WAY FORWARD.", lead: "環境が合わないことで、諦めてほしくない。\n納得できる指導で、次の挑戦へ。",
     description: "環境が合わなくても諦めなくていい。相談で思いを聞き、データと根拠をもとに練習方針を一緒に考えます。",
-    price: "月額 未定", priceNote: "2027年度の活動状況をもとに算定予定",
+    price: "月謝 未定", priceNote: "2028年度正式運営から月謝制（参加費なし）。月謝は2027年度の活動状況をもとに算定予定",
     highlights: [
       { title: "根拠を知り、納得して取り組む", description: "練習の理由と目指す変化を伝えます。" },
       { title: "成長に合わせて体を整える", description: "体調や学校の練習量に合わせて負荷を調整します。" },
@@ -79,7 +79,7 @@ export const programs: Program[] = [
     slug: "elite", number: "03", name: "ELITE", englishTitle: "Elite Performance", audience: "大学生・一般競技者対象",
     heroTitle: "BUILD YOUR BEST.", lead: "経験とデータを、次の一歩へ。\n自分に合う道筋で、さらなる高みを目指す。",
     description: "目標と課題を聞き、測定データや動作分析、研究知見をもとに練習方針を組み立てます。",
-    price: "月額 未定", priceNote: "2027年度の活動状況をもとに算定予定",
+    price: "月謝 未定", priceNote: "2028年度正式運営から月謝制（参加費なし）。月謝は2027年度の活動状況をもとに算定予定",
     highlights: [
       { title: "自分に合う練習計画", description: "選手が考える目標と課題をもとに、コーチとトレーニングの道筋を設計します。" },
       { title: "データを次の練習に活かす", description: "測定や動画から課題を整理し、改善を試します。" },
@@ -108,7 +108,7 @@ export const programs: Program[] = [
     slug: "masters", number: "04", name: "MASTERS", englishTitle: "Masters Athlete", audience: "一般・マスターズ対象",
     heroTitle: "MOVE YOUR WAY.", lead: "大会への挑戦も、日々のフィットネスも。\n今の暮らしに合う、陸上との関わり方を。",
     description: "生活リズムに合わせて、大会への挑戦もフィットネスも。まずは相談から。",
-    price: "月額 未定", priceNote: "2027年度の活動状況をもとに算定予定",
+    price: "月謝 未定", priceNote: "2028年度正式運営から月謝制（参加費なし）。月謝は2027年度の活動状況をもとに算定予定",
     highlights: [
       { title: "動きやすい体をつくる", description: "日常を軽やかに過ごすための、動きやすいからだづくりを大切にします。" },
       { title: "自分の目標で楽しむ", description: "健康、仲間づくり、記録更新。それぞれの目標に合わせて取り組めます。" },
