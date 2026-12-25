@@ -47,7 +47,7 @@ export default function Hero() {
           <div className="motion-safe:animate-[hero-enter_.7s_ease-out_both]">
             <p className="flex items-center gap-3 text-[10px] font-black tracking-[0.28em] text-orange-400 sm:text-xs">
               <span className="h-px w-10 bg-orange-500" />
-              ATHLETICS CLUB / SHONAI, YAMAGATA
+              ATHLETICS CLUB / SHONAI, YAMAGATA<span className="tracking-normal text-white/60">山形・庄内の陸上クラブ</span>
             </p>
             <h1 className="mt-7 max-w-6xl text-[clamp(2rem,5.6vw,5.8rem)] font-black leading-[0.84] tracking-[-0.085em]">
               <span className="block text-white">YOUR PACE.</span>
@@ -58,7 +58,7 @@ export default function Hero() {
           </div>
 
           <aside className="border-l border-white/20 pl-5 lg:mb-1 lg:pl-7">
-            <p className="text-[10px] font-black tracking-[0.25em] text-orange-400">OUR APPROACH</p>
+            <p className="text-[10px] font-black tracking-[0.25em] text-orange-400">OUR APPROACH<span className="ml-2 tracking-normal text-white/55">指導の方針</span></p>
             <p className="mt-4 text-sm font-bold leading-7 text-white/85">だれもが挑戦できる。<br />自分らしくいられる。</p>
             <p className="mt-4 text-xs leading-6 text-white/55">いろいろな体験を通して、自分の「やってみたい」や得意なことを見つける。コーチや仲間と一緒に、自分らしく成長していく。</p>
           </aside>
@@ -77,7 +77,7 @@ export default function Hero() {
             <div className="flex gap-1.5">{heroImages.map((image, index) => <span key={image} className={`h-px transition-all duration-500 ${index === currentSlide ? "w-12 bg-orange-500" : "w-5 bg-white/25"}`} />)}</div>
             <span className="text-[10px] font-bold text-white/35">{String(heroImages.length).padStart(2, "0")}</span>
           </div>
-          <p className="text-[9px] font-black tracking-[0.32em] text-white/45">SCROLL TO DISCOVER</p>
+          <p className="text-[9px] font-black tracking-[0.32em] text-white/45">SCROLL TO DISCOVER<span className="ml-2 tracking-normal">下へスクロール</span></p>
         </div>
       </div>
     </section>

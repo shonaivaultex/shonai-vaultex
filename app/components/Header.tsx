@@ -21,7 +21,8 @@ export default function Header() {
               href={item.href}
               className="relative text-xs font-bold tracking-[0.16em] text-white/80 transition-all duration-300 hover:text-orange-400 after:absolute after:left-0 after:-bottom-2 after:h-[2px] after:w-0 after:bg-orange-500 after:transition-all after:duration-300 hover:after:w-full"
             >
-              {item.label}
+              <span className="block">{item.label}</span>
+              <span className="mt-0.5 block text-[10px] font-bold tracking-normal text-white/50">{item.ja}</span>
             </Link>
           ))}
         </nav>
@@ -49,7 +50,7 @@ export default function Header() {
                 }
               }}
             >
-              {primaryNavigation.map((item) => <Link key={item.label} href={item.href} className="flex items-center justify-between border-b border-white/10 py-4 text-xl font-black tracking-[-0.03em] hover:text-orange-400">{item.label}<ArrowRight aria-hidden="true" size={18} className="text-orange-500"/></Link>)}
+              {primaryNavigation.map((item) => <Link key={item.label} href={item.href} className="flex items-center justify-between border-b border-white/10 py-4 text-xl font-black tracking-[-0.03em] hover:text-orange-400"><span>{item.label}<span className="ml-3 text-sm font-bold text-white/55">{item.ja}</span></span><ArrowRight aria-hidden="true" size={18} className="text-orange-500"/></Link>)}
               <Link href="/mypage" prefetch className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-orange-500 py-4 text-xs font-black tracking-[0.14em]"><UserRound aria-hidden="true" size={16}/>マイページ</Link>
             </nav>
           </div>

@@ -43,7 +43,7 @@ export default function HomePage() {
       <section className="border-t border-white/10 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div id="how-to-join" className="scroll-mt-24 rounded-2xl border border-white/10 bg-[#0c0d10] p-6 sm:p-10">
-          <SectionLabel index="02-2">HOW TO START</SectionLabel>
+          <SectionLabel index="02-2">HOW TO START｜はじめ方</SectionLabel>
           <h3 className="mt-3 text-2xl font-black tracking-[-0.03em] sm:text-3xl">参加までの流れ</h3>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-white/60">まずは公式LINEから。登録方法は相談のうえでご案内します。</p>
           <div className="mt-7"><JoinSteps /></div>
@@ -53,7 +53,7 @@ export default function HomePage() {
       </section>
 
 
-      <Accordion id="about" index="01" label="ABOUT US" title="YOUR PLACE." className="border-t border-white/10">
+      <Accordion id="about" index="01" label="ABOUT US" title="YOUR PLACE." subtitle="VAULTEXについて" className="border-t border-white/10">
           <div className="max-w-3xl">
             <p className="mt-6 max-w-3xl text-base font-bold leading-8 text-white/85">環境が合わないことで、やりたいことを諦めてほしくない。</p>
             <div className="mt-9 grid max-w-3xl gap-6 text-sm leading-8 text-white/65 sm:grid-cols-2">
@@ -63,24 +63,24 @@ export default function HomePage() {
           </div>
       </Accordion>
 
-      <Accordion id="feature" index="02" label="OUR APPROACH" title="OUR APPROACH." className="bg-[#101216]">
+      <Accordion id="feature" index="02" label="OUR APPROACH" title="OUR APPROACH." subtitle="指導の方針" className="bg-[#101216]">
           <p className="max-w-sm text-sm leading-7 text-white/60">VAULTEXが大切にしていること。</p>
           <div className="mt-10 grid gap-5 border-y border-orange-500/35 bg-[linear-gradient(90deg,rgba(249,115,22,.1),transparent)] px-5 py-7 sm:grid-cols-[minmax(0,.65fr)_minmax(0,1.35fr)] sm:items-center sm:px-7">
             <div>
-              <p className="text-[10px] font-black tracking-[.2em] text-orange-400">PERFORMANCE APPROACH</p>
-              <h3 className="mt-2 text-2xl font-black tracking-[-.035em] sm:text-3xl">ENJOY. MOVE. GROW.</h3>
+              <p className="text-[10px] font-black tracking-[.2em] text-orange-400">PERFORMANCE APPROACH｜競技への取り組み</p>
+              <h3 className="mt-2 text-2xl font-black tracking-[-.035em] sm:text-3xl">ENJOY. MOVE. GROW.</h3><p className="mt-1 text-xs font-bold text-white/55">楽しむ・動く・成長する</p>
             </div>
             <p className="max-w-2xl text-sm font-bold leading-7 text-white/75">走る・跳ぶ・投げるを楽しみながら、自己ベスト更新を目指します。</p>
           </div>
           <div className="mt-14 grid gap-px bg-white/10 md:grid-cols-3">{features.map(({ icon: Icon, title, text }, index) => <article key={title} className="group bg-[#101216] p-7 sm:p-9"><div className="flex items-start justify-between"><Icon aria-hidden="true" size={30} strokeWidth={1.5} className="text-orange-500" /><span className="text-xs font-bold text-white/35">0{index + 1}</span></div><h3 className="mt-16 text-lg font-black tracking-wide">{title}</h3><p className="mt-4 text-sm leading-7 text-white/60">{text}</p><div className="mt-8 h-px w-10 bg-orange-500 transition-all duration-300 group-hover:w-full" /></article>)}</div>
-          <div className="mt-10 max-w-3xl"><h3 className="text-xl font-black">READY TO COMPETE.</h3><p className="mt-4 text-sm leading-8 text-white/65">否定ではなく、次につながる工夫を一緒に。技術と気持ちの両面から本番へ備えます。</p><CtaLink href="/coach" variant="outline" className="mt-5">コーチについて知る</CtaLink></div>
+          <div className="mt-10 max-w-3xl"><h3 className="text-xl font-black">READY TO COMPETE.</h3><p className="mt-1 text-xs font-bold text-white/55">本番に向けて</p><p className="mt-4 text-sm leading-8 text-white/65">否定ではなく、次につながる工夫を一緒に。技術と気持ちの両面から本番へ備えます。</p><CtaLink href="/coach" variant="outline" className="mt-5">コーチについて知る</CtaLink></div>
           <div className="mt-8 flex flex-wrap gap-4">
             <CtaLink href="#program">これからの活動を見る</CtaLink>
             <CtaLink href="/mypage" variant="outline">登録済みの方：マイページを開く</CtaLink>
           </div>
       </Accordion>
 
-      <Accordion id="program" index="03" label="2027 SEASON" title="ENJOY ATHLETICS. TOGETHER.">
+      <Accordion id="program" index="03" label="2027 SEASON" title="ENJOY ATHLETICS. TOGETHER." subtitle="2027年度トライアル活動">
           <p className="mt-6 max-w-3xl text-base leading-8 text-white/75">2027年度は中学生以上を対象に、事前申込制の練習会を開催予定です。初心者から競技者まで歓迎します。</p>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {[
@@ -96,7 +96,7 @@ export default function HomePage() {
           </div>
           <p className="mt-6 text-sm leading-7 text-white/60">小学生向け定期コースは募集対象外です。今後は体制が整い次第ご案内します。</p>
           <div className="mt-8 rounded-2xl border border-emerald-400/25 bg-emerald-400/[.05] p-6 sm:p-8">
-            <p className="text-xs font-black tracking-[0.18em] text-emerald-300">GROW WITH US</p>
+            <p className="text-xs font-black tracking-[0.18em] text-emerald-300">GROW WITH US｜一緒に育てる</p>
             <h3 className="mt-3 text-xl font-black">継続して陸上を楽しみたい方へ</h3>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-white/70">一人ひとりに目が届くよう、受入人数に上限を設ける予定です。</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -112,14 +112,14 @@ export default function HomePage() {
           </div>
       </Accordion>
 
-      <Accordion id="price" index="04" label="PRICE" title="OUR NEXT STEPS." className="border-y border-white/10 bg-[#0d0f12]">
+      <Accordion id="price" index="04" label="PRICE" title="OUR NEXT STEPS." subtitle="費用と今後の予定" className="border-y border-white/10 bg-[#0d0f12]">
           <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70">2027年度は土台づくり、2028年度から正式運営の予定です。</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
               { year: "2027", title: "試行期間", period: "2027年4月〜2028年3月", fee: "月会費無料", rows: [["対象", "中学生以上（小学生定期コースは対象外）"], ["開催", "土日中心・不定期"], ["参加", "事前申込制・各回定員あり"], ["費用", "月会費無料。施設利用料・保険料などの実費は別途"]] },
               { year: "2028", title: "正式運営予定", period: "2028年4月〜", fee: "月額 未定", rows: [["対象", "正式会員として改めて登録"], ["開催", "定期開催・平日セッション拡充を予定"], ["参加", "内容を確認のうえ登録"], ["費用", "月額未定。2027年度の活動状況から算定し、決定後に案内"]] },
             ].map((season) => <article key={season.year} className="rounded-3xl border border-orange-500/25 bg-[#111317] p-6 sm:p-8">
-              <p className="text-xs font-black tracking-[0.18em] text-orange-400">{season.year} SEASON</p>
+              <p className="text-xs font-black tracking-[0.18em] text-orange-400">{season.year} SEASON｜{season.year}年度</p>
               <h3 className="mt-3 text-xl font-black">{season.title}</h3>
               <p className="mt-2 text-sm text-white/60">{season.period}</p>
               <p className="mt-6 text-2xl font-black sm:text-3xl">{season.fee}</p>
@@ -129,25 +129,25 @@ export default function HomePage() {
           <p className="mt-5 rounded-xl border border-white/15 px-5 py-4 text-sm leading-7 text-white/80">有料会員へ自動移行しません。2028年度の内容は、正式入会前に改めてご確認いただきます。</p>
           <div className="mt-8 grid items-stretch gap-8 lg:grid-cols-12">
             <div className="rounded-3xl border border-white/10 bg-[#111317] p-6 sm:p-8 lg:col-span-7">
-              <p className="text-xs font-black tracking-[0.18em] text-orange-400">BEFORE YOU JOIN</p>
+              <p className="text-xs font-black tracking-[0.18em] text-orange-400">BEFORE YOU JOIN｜参加の前に</p>
               <h3 className="mt-2 text-xl font-black">参加までの流れ</h3>
               <p className="mt-4 text-sm leading-7 text-white/65">公式LINEで相談 → 登録申請 → 参加申込み → 当日参加。詳しくは上の「参加までの流れ」をご覧ください。</p>
               <p className="mt-4 text-xs leading-6 text-white/60">登録枠・体験枠の受付方法は準備中です。募集開始時にご案内します。</p>
               <CtaLink href="#how-to-join" variant="outline" className="mt-4">初めての方：参加までの流れを見る</CtaLink>
             </div>
             <div className="flex flex-col rounded-3xl border border-white/10 bg-[#111317] p-6 sm:p-8 lg:col-span-5">
-              <p className="text-xs font-black tracking-[0.18em] text-orange-400">PERSONAL SESSION</p>
+              <p className="text-xs font-black tracking-[0.18em] text-orange-400">PERSONAL SESSION｜個別指導</p>
               <h3 className="mt-2 text-xl font-black">パーソナルセッション</h3>
-              <p className="mt-5 text-2xl font-black tracking-wide text-orange-400">Coming Soon</p>
+              <p className="mt-5 text-2xl font-black tracking-wide text-orange-400">Coming Soon<span className="ml-2 text-sm">（準備中）</span></p>
               <p className="mt-4 text-sm leading-7 text-white/60">個別指導を追加予定です。内容・料金・開始時期は決まり次第ご案内します。現在は受け付けていません。</p>
               <CtaLink href="https://line.me/R/ti/p/@082fhyco" variant="outline" className="mt-5">参加・体験を相談する</CtaLink>
             </div>
           </div>
       </Accordion>
 
-      <Accordion id="news" index="05" label="NEWS" title="LATEST NEWS." className="bg-[#101216]"><div className="border-t border-white/15">{news.length ? news.map((item) => <article key={item.id ?? item.date} className="grid gap-3 border-b border-white/15 py-6 sm:grid-cols-12 sm:items-center sm:px-3"><time className="text-xs font-medium text-white/45 sm:col-span-2">{item.date}</time><span className="text-[10px] font-black tracking-[0.14em] text-orange-500 sm:col-span-2">{item.tag}</span><div className="sm:col-span-8"><h3 className="text-sm font-bold">{item.title}</h3><p className="mt-1 line-clamp-2 text-sm leading-6 text-white/55">{item.body}</p></div></article>) : <p className="py-8 text-sm text-white/45">現在、一般向けのお知らせはありません。</p>}</div></Accordion>
+      <Accordion id="news" index="05" label="NEWS" title="LATEST NEWS." subtitle="お知らせ" className="bg-[#101216]"><div className="border-t border-white/15">{news.length ? news.map((item) => <article key={item.id ?? item.date} className="grid gap-3 border-b border-white/15 py-6 sm:grid-cols-12 sm:items-center sm:px-3"><time className="text-xs font-medium text-white/45 sm:col-span-2">{item.date}</time><span className="text-[10px] font-black tracking-[0.14em] text-orange-500 sm:col-span-2">{item.tag}</span><div className="sm:col-span-8"><h3 className="text-sm font-bold">{item.title}</h3><p className="mt-1 line-clamp-2 text-sm leading-6 text-white/55">{item.body}</p></div></article>) : <p className="py-8 text-sm text-white/45">現在、一般向けのお知らせはありません。</p>}</div></Accordion>
 
-      <Accordion id="contact" index="06" label="APP" title={<>KEEP YOUR<br />PROGRESS.</>} tone="light" className="relative overflow-hidden bg-orange-500 text-[#090a0c]">
+      <Accordion id="contact" index="06" label="APP" title={<>KEEP YOUR<br />PROGRESS.</>} subtitle="マイページについて" tone="light" className="relative overflow-hidden bg-orange-500 text-[#090a0c]">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="mt-7 max-w-md text-sm font-medium leading-7 text-black/70">
