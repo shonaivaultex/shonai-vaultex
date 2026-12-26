@@ -37,7 +37,7 @@ export function Accordion({
   const icon = (
     <span
       aria-hidden="true"
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${tone === "light" ? "border-black/25 text-black" : "border-white/20 text-orange-400"} text-lg font-light transition-transform duration-300 ${open ? "rotate-45" : ""}`}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${tone === "light" ? "border-black/25 text-black" : "border-white/20 text-orange-400 [@media(hover:hover)]:group-hover:border-orange-400/70"} text-lg font-light transition-all duration-300 [@media(hover:hover)]:group-hover:scale-110 ${open ? "rotate-45" : ""}`}
     >
       +
     </span>
@@ -79,7 +79,7 @@ export function Accordion({
   }
 
   return (
-    <section id={id} className={`scroll-mt-20 ${className}`}>
+    <section id={id} className={`group scroll-mt-20 bg-[#090a0c] transition-colors duration-300 [@media(hover:hover)]:hover:bg-[#101216] ${className}`}>
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <h2>
           <button
@@ -89,7 +89,7 @@ export function Accordion({
             onClick={() => setOpen((v) => !v)}
             className="flex w-full items-center justify-between gap-4 py-8 text-left sm:py-10"
           >
-            <span>
+            <span className="block transition-transform duration-300 [@media(hover:hover)]:group-hover:-translate-y-1">
               {label && (
                 <span className={`flex items-center gap-3 text-xs font-black tracking-[0.22em] ${tone === "light" ? "text-black" : "text-orange-400"}`}>
                   {index && <span className={tone === "light" ? "text-black/50" : "text-white/40"}>{index}</span>}

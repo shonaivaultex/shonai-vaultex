@@ -65,7 +65,7 @@ export default function HomePage() {
           </div>
       </Accordion>
 
-      <Accordion id="feature" index="02" label="OUR APPROACH" title="OUR APPROACH." subtitle="指導の方針" className="bg-[#101216]">
+      <Accordion id="feature" index="02" label="OUR APPROACH" title="OUR APPROACH." subtitle="指導の方針" className="border-t border-white/10">
           <p className="max-w-sm text-sm leading-7 text-white/60">VAULTEXが大切にしていること。</p>
           <div className="mt-10 grid gap-5 border-y border-orange-500/35 bg-[linear-gradient(90deg,rgba(249,115,22,.1),transparent)] px-5 py-7 sm:grid-cols-[minmax(0,.65fr)_minmax(0,1.35fr)] sm:items-center sm:px-7">
             <div>
@@ -82,7 +82,7 @@ export default function HomePage() {
           </div>
       </Accordion>
 
-      <Accordion id="program" index="03" label="2027 SEASON" title="ENJOY ATHLETICS. TOGETHER." subtitle="2027年度トライアル活動">
+      <Accordion id="program" index="03" label="2027 SEASON" title="ENJOY ATHLETICS. TOGETHER." subtitle="2027年度トライアル活動" className="border-t border-white/10">
           <p className="mt-6 max-w-3xl text-base leading-8 text-white/75">2027年度は中学生以上を対象に、事前申込制の練習会を開催予定です。初心者から競技者まで歓迎します。運営体制・費用は2027年3月中に確定予定で、現在は参加費制（初回体験無料）を想定しています。</p>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {[
@@ -114,7 +114,7 @@ export default function HomePage() {
           </div>
       </Accordion>
 
-      <Accordion id="price" index="04" label="PRICE" title="OUR NEXT STEPS." subtitle="費用と今後の予定" className="border-y border-white/10 bg-[#0d0f12]">
+      <Accordion id="price" index="04" label="PRICE" title="OUR NEXT STEPS." subtitle="費用と今後の予定" className="border-t border-white/10">
           <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70">2027年度は土台づくり、2028年度から正式運営の予定です。2027年度の運営体制・費用は2027年3月中に確定予定です。</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
@@ -147,12 +147,12 @@ export default function HomePage() {
           </div>
       </Accordion>
 
-      <Accordion id="news" index="05" label="NEWS" title="LATEST NEWS." subtitle="お知らせ" className="bg-[#101216]"><div className="border-t border-white/15">{news.length ? news.map((item) => <article key={item.id ?? item.date} className="grid gap-3 border-b border-white/15 py-6 sm:grid-cols-12 sm:items-center sm:px-3"><time className="text-xs font-medium text-white/45 sm:col-span-2">{item.date}</time><span className="text-[10px] font-black tracking-[0.14em] text-orange-500 sm:col-span-2">{item.tag}</span><div className="sm:col-span-8"><h3 className="text-sm font-bold">{item.title}</h3><p className="mt-1 line-clamp-2 text-sm leading-6 text-white/55">{item.body}</p></div></article>) : <p className="py-8 text-sm text-white/45">現在、一般向けのお知らせはありません。</p>}</div></Accordion>
+      <Accordion id="news" index="05" label="NEWS" title="LATEST NEWS." subtitle="お知らせ" className="border-t border-white/10"><div className="border-t border-white/15">{news.length ? news.map((item) => <article key={item.id ?? item.date} className="grid gap-3 border-b border-white/15 py-6 sm:grid-cols-12 sm:items-center sm:px-3"><time className="text-xs font-medium text-white/45 sm:col-span-2">{item.date}</time><span className="text-[10px] font-black tracking-[0.14em] text-orange-500 sm:col-span-2">{item.tag}</span><div className="sm:col-span-8"><h3 className="text-sm font-bold">{item.title}</h3><p className="mt-1 line-clamp-2 text-sm leading-6 text-white/55">{item.body}</p></div></article>) : <p className="py-8 text-sm text-white/45">現在、一般向けのお知らせはありません。</p>}</div></Accordion>
 
-      <Accordion id="contact" index="06" label="APP" title={<>KEEP YOUR<br />PROGRESS.</>} subtitle="マイページについて" tone="light" className="relative overflow-hidden bg-orange-500 text-[#090a0c]">
+      <Accordion id="contact" index="06" label="APP" title={<>KEEP YOUR<br />PROGRESS.</>} subtitle="マイページについて" className="border-y border-white/10">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <p className="mt-7 max-w-md text-sm font-medium leading-7 text-black/70">
+              <p className="mt-7 max-w-md text-sm font-medium leading-7 text-white/65">
                 登録後はマイページで、予定・記録・成長をまとめて確認できます。
               </p>
               <div className="mt-8 grid gap-3 sm:grid-cols-3">
@@ -161,13 +161,13 @@ export default function HomePage() {
                   { icon: Trophy, title: "記録とランキング", text: "大会記録を登録し、累計・学年別ランキングで確認できます。" },
                   { icon: TrendingUp, title: "成長の振り返り", text: "練習記録や測定結果を残して、変化を振り返れます。" },
                 ].map((item, i) => (
-                  <div key={item.title} className="rounded-2xl border border-black/15 bg-white/20 p-5">
+                  <div key={item.title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
                     <div className="flex items-center justify-between">
-                      <item.icon aria-hidden="true" size={26} />
-                      <span className="text-[10px] font-black tracking-[.2em] text-black/45">0{i + 1}</span>
+                      <item.icon aria-hidden="true" size={26} className="text-orange-400" />
+                      <span className="text-[10px] font-black tracking-[.2em] text-white/40">0{i + 1}</span>
                     </div>
                     <h3 className="mt-4 text-sm font-black">{item.title}</h3>
-                    <p className="mt-2 text-xs font-medium leading-6 text-black/65">{item.text}</p>
+                    <p className="mt-2 text-xs font-medium leading-6 text-white/60">{item.text}</p>
                   </div>
                 ))}
               </div>
