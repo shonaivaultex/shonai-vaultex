@@ -6,7 +6,6 @@ import Footer from "./components/Footer";
 import PWARegister from "./components/PWARegister";
 import NavigationProgress from "./components/NavigationProgress";
 import MypageMobileNav from "./components/MypageMobileNav";
-import LineExternalBrowserPrompt from "./components/LineExternalBrowserPrompt";
 import SiteChrome from "./components/SiteChrome";
 
 const geistSans = Geist({
@@ -80,7 +79,6 @@ export default function RootLayout({
   <PWARegister />
   <NavigationProgress />
   <SiteChrome><Header /></SiteChrome>
-  <LineExternalBrowserPrompt />
   <div className="flex-1" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>{children}</div>
   <MypageMobileNav />
   <SiteChrome><Footer /></SiteChrome>
