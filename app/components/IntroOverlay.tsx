@@ -60,12 +60,7 @@ export function IntroOverlay() {
           @keyframes vaultex-fade-up { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
           @keyframes vaultex-rule { 0% { opacity: 0; transform: scaleX(.4); } 100% { opacity: 1; transform: scaleX(1); } }
           @keyframes vaultex-glow { 0% { opacity: 0; } 100% { opacity: .5; } }
-          .vaultex-logo {
-            animation: vaultex-soft-in 1.4s ease-out both;
-            mix-blend-mode: screen;
-            -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, black 62%, transparent 98%);
-            mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, black 62%, transparent 98%);
-          }
+          .vaultex-logo { animation: vaultex-soft-in 1.4s ease-out both; }
           .vaultex-name { animation: vaultex-fade-up 1.1s ease-out .55s both; }
           .vaultex-rule { animation: vaultex-rule 1.1s ease-out .95s both; }
           .vaultex-slogan { animation: vaultex-fade-up 1.1s ease-out 1.2s both; }
@@ -77,7 +72,7 @@ export function IntroOverlay() {
 
         <div className="relative flex h-full flex-col items-center justify-center px-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="" className="vaultex-logo h-32 w-32 object-contain sm:h-44 sm:w-44" />
+          <img src="/logo-cutout.png" alt="" className="vaultex-logo h-40 w-40 object-contain sm:h-56 sm:w-56" />
           <p className="vaultex-name mt-7 text-center text-2xl font-black tracking-[0.28em] text-white sm:text-4xl">
             SHONAI VAULTEX
           </p>
