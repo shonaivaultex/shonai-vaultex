@@ -70,7 +70,7 @@ function Brand() {
 >
 
   <Image
-  src="/logo.png"
+  src="/logo-cutout.png"
   alt="SHONAI VAULTEX"
   width={62}
   height={62}
