@@ -8,6 +8,7 @@ import { CtaLink } from "./components/ui/CtaLink";
 import { SectionLabel } from "./components/ui/SectionLabel";
 import { JoinSteps } from "./components/JoinSteps";
 import { Accordion } from "./components/Accordion";
+import { IntroOverlay } from "./components/IntroOverlay";
 const features = [
   { icon: Trophy, title: "まずは、あなたを知ることから", text: "公式LINEで、挑戦したいことや不安を聞かせてください。合った関わり方を一緒に考えます。面談もできます。" },
   { icon: Users, title: "仲間と一緒に成長する", text: "準備や計測も分担しながら、自分のペースで。お互いを応援できる関係を育てます。" },
@@ -37,6 +38,7 @@ export default function HomePage() {
   }, []);
   return (
     <>
+    <IntroOverlay />
     <main className="overflow-x-hidden bg-[#090a0c] text-white">
       <Hero />
 
