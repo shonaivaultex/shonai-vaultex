@@ -56,13 +56,31 @@ export default function HomePage() {
 
 
       <Accordion id="about" index="01" label="ABOUT US" title="YOUR PLACE." subtitle="VAULTEXについて" className="border-t border-white/10">
-          <div className="max-w-3xl">
-            <p className="mt-6 max-w-3xl text-base font-bold leading-8 text-white/85">環境が合わないことで、やりたいことを諦めてほしくない。</p>
-            <div className="mt-9 grid max-w-3xl gap-6 text-sm leading-8 text-white/65 sm:grid-cols-2">
-              <p>環境が合わない、新しい輪に入りづらい。そんな人が、自分らしく挑戦を続けられる場所をつくります。</p>
-              <p>上を目指すことも、仲間と体を動かすことも。どちらも歓迎します。</p>
-            </div>
+          <p className="mt-6 max-w-3xl text-base font-bold leading-8 text-white/85">環境が合わないことで、やりたいことを諦めてほしくない。</p>
+          <p className="mt-5 max-w-3xl text-sm leading-8 text-white/65">SHONAI VAULTEXは、山形県庄内地域の総合陸上クラブです。誰もが安心して、自分のペースで挑戦を続けられる陸上競技環境をつくります。上を目指すことも、仲間と体を動かすことも。どちらも歓迎します。</p>
+          <div className="mt-10 grid gap-px bg-white/10 md:grid-cols-3">
+            {[
+              { icon: Trophy, title: "やりたい種目を選べる", text: "短距離・中長距離・ハードル・跳躍・投てき。所属や環境に縛られず、自分のやりたい種目に取り組める環境を目指します。" },
+              { icon: Users, title: "仲間と続けられる", text: "年齢や所属に関係なく、仲間と一緒に競技を続けられる場所に。進学や就職で環境が変わっても、挑戦は終わりません。" },
+              { icon: TrendingUp, title: "庄内全体を盛り上げる", text: "庄内地域全体の競技力向上と、陸上競技の活性化に取り組みます。地域のクラブや指導者とも協力していきます。" },
+            ].map(({ icon: Icon, title, text }, index) => (
+              <article key={title} className="group bg-[#101216] p-7 sm:p-9">
+                <div className="flex items-start justify-between"><Icon aria-hidden="true" size={30} strokeWidth={1.5} className="text-orange-500" /><span className="text-xs font-bold text-white/35">0{index + 1}</span></div>
+                <h3 className="mt-12 text-lg font-black tracking-wide">{title}</h3>
+                <p className="mt-4 text-sm leading-7 text-white/60">{text}</p>
+                <div className="mt-8 h-px w-10 bg-orange-500 transition-all duration-300 group-hover:w-full" />
+              </article>
+            ))}
           </div>
+          <div className="mt-10 grid gap-5 border-y border-orange-500/35 bg-[linear-gradient(90deg,rgba(249,115,22,.1),transparent)] px-5 py-7 sm:grid-cols-[minmax(0,.65fr)_minmax(0,1.35fr)] sm:items-center sm:px-7">
+            <div>
+              <p className="text-[10px] font-black tracking-[.2em] text-orange-400">THE NAME｜名前の由来</p>
+              <h3 className="mt-2 text-2xl font-black tracking-[-.035em] sm:text-3xl">VAULT × VORTEX</h3>
+              <p className="mt-1 text-xs font-bold text-white/55">跳躍 × 渦・旋風</p>
+            </div>
+            <p className="max-w-2xl text-sm font-bold leading-7 text-white/75">選手・コーチ・保護者・地域を巻き込み、庄内に新たな旋風を起こす。私たちコーチ陣も競技者として先陣を切って、周りを巻き込みながら庄内を盛り上げます。</p>
+          </div>
+          <div className="mt-8"><CtaLink href="/about" variant="outline">VAULTEXについて詳しく見る</CtaLink></div>
       </Accordion>
 
       <Accordion id="feature" index="02" label="OUR APPROACH" title="OUR APPROACH." subtitle="指導の方針" className="border-t border-white/10">
