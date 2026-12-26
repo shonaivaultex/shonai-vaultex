@@ -118,13 +118,7 @@ export default function HomePage() {
           <div className="mt-8 rounded-2xl border border-emerald-400/25 bg-emerald-400/[.05] p-6 sm:p-8">
             <p className="text-xs font-black tracking-[0.18em] text-emerald-300">GROW WITH US｜一緒に育てる</p>
             <h3 className="mt-3 text-xl font-black">継続して陸上を楽しみたい方へ</h3>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-white/70">一人ひとりに目が届くよう、受入人数に上限を設ける予定です。</p>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/10 p-5"><h4 className="font-bold">継続参加の登録枠</h4><p className="mt-2 text-sm leading-6 text-white/65">継続して練習したい方のための枠です。</p></div>
-              <div className="rounded-xl border border-white/10 p-5"><h4 className="font-bold">初めての方の体験枠</h4><p className="mt-2 text-sm leading-6 text-white/65">練習や雰囲気を確かめられる枠を残します。</p></div>
-            </div>
-            <p className="mt-5 text-sm font-bold text-emerald-200">募集人数・優先受付は調整中です。決まり次第ご案内します。</p>
-            <p className="mt-2 text-sm leading-6 text-white/65">継続参加を希望されても、2028年度の入会が約束されるものではありません。</p>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-white/70">一人ひとりに目が届くよう、各回定員を設けます。初めての方も、継続して参加したい方も歓迎します。</p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <CtaLink href="/schedule">開催予定を確認する</CtaLink>
@@ -152,7 +146,7 @@ export default function HomePage() {
               <p className="text-xs font-black tracking-[0.18em] text-orange-400">BEFORE YOU JOIN｜参加の前に</p>
               <h3 className="mt-2 text-xl font-black">参加までの流れ</h3>
               <p className="mt-4 text-sm leading-7 text-white/65">公式LINEで相談 → 登録申請 → 参加申込み → 当日参加。詳しくは上の「参加までの流れ」をご覧ください。</p>
-              <p className="mt-4 text-xs leading-6 text-white/60">登録枠・体験枠の受付方法は準備中です。募集開始時にご案内します。</p>
+              <p className="mt-4 text-xs leading-6 text-white/60">各回の定員・締切・受付方法は、開催案内でご確認ください。</p>
               <CtaLink href="#how-to-join" variant="outline" className="mt-4">初めての方：参加までの流れを見る</CtaLink>
             </div>
             <div className="flex flex-col rounded-3xl border border-white/10 bg-[#111317] p-6 sm:p-8 lg:col-span-5">
