@@ -81,7 +81,7 @@ export default function HomePage() {
       </Accordion>
 
       <Accordion id="program" index="03" label="2027 SEASON" title="ENJOY ATHLETICS. TOGETHER." subtitle="2027年度トライアル活動">
-          <p className="mt-6 max-w-3xl text-base leading-8 text-white/75">2027年度は中学生以上を対象に、事前申込制の練習会を開催予定です。初心者から競技者まで歓迎します。月会費はなく、参加費は1回500円（初回体験は無料）です。運営体制は2027年3月中に確定予定です。</p>
+          <p className="mt-6 max-w-3xl text-base leading-8 text-white/75">2027年度は中学生以上を対象に、事前申込制の練習会を開催予定です。初心者から競技者まで歓迎します。月会費はなく、参加費は1回1,000円（初回体験は無料）です。運営体制は2027年3月中に確定予定です。</p>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {[
               ["土日中心・不定期", "毎週ではありません。日時・場所は開催ごとにお知らせします。"],
@@ -116,7 +116,7 @@ export default function HomePage() {
           <p className="mt-5 max-w-3xl text-sm leading-7 text-white/70">2027年度は土台づくり（運営体制は2027年3月中に確定予定）、2028年度から正式運営の予定です。</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
-              { year: "2027", title: "試行期間", period: "2027年4月〜2028年3月", fee: "参加費 500円／回", rows: [["対象", "中学生以上（小学生定期コースは対象外）"], ["開催", "土日中心・不定期"], ["参加", "事前申込制・各回定員あり"], ["費用", "月会費なし。各回の参加費500円（初回体験は無料）。施設利用料などの実費は参加費に含みます"]] },
+              { year: "2027", title: "試行期間", period: "2027年4月〜2028年3月", fee: "参加費 1,000円／回", rows: [["対象", "中学生以上（小学生定期コースは対象外）"], ["開催", "土日中心・不定期"], ["参加", "事前申込制・各回定員あり"], ["費用", "月会費なし。各回の参加費1,000円（初回体験は無料）。施設利用料などの実費は参加費に含みます"]] },
               { year: "2028", title: "正式運営予定", period: "2028年4月〜", fee: "月謝制（金額未定）", rows: [["対象", "正式会員として改めて登録"], ["開催", "定期開催・平日セッション拡充を予定"], ["参加", "内容を確認のうえ登録"], ["費用", "月謝制に切り替え、参加費はなし。月謝の金額は未定で、2027年度の活動状況から算定し、決定後に案内"]] },
             ].map((season) => <article key={season.year} className="rounded-3xl border border-orange-500/25 bg-[#111317] p-6 sm:p-8">
               <p className="text-xs font-black tracking-[0.18em] text-orange-400">{season.year} SEASON｜{season.year}年度</p>

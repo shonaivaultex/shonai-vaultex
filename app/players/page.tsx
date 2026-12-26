@@ -69,7 +69,7 @@ export default async function PlayersPage() {
               公開していきます。
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-8 text-white/65">
-              2027年度トライアル開催予定。中学生以上・土日中心・事前申込制・月会費なし・参加費500円／回（初回体験は無料）。まずは相談からどうぞ。
+              2027年度トライアル開催予定。中学生以上・土日中心・事前申込制・月会費なし・参加費1,000円／回（初回体験は無料）。まずは相談からどうぞ。
             </p>
             <a
               href={lineOfficialUrl}
