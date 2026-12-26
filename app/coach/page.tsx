@@ -12,12 +12,13 @@ const coaches = [
     specialty: ["走幅跳", "短距離", "投てき"],
   },
   {
-    name: "Coming Soon（準備中）",
+    name: "山口 天翔",
+    display: "DECATHLON",
     role: "ASSISTANT COACH",
     roleJa: "アシスタントコーチ",
     image: "/coming-soon.jpg",
-    href: "#",
-    specialty: [],
+    href: "/coach/takato-yamaguchi",
+    specialty: ["十種競技", "ハードル", "やり投げ", "砲丸投げ"],
   },
 ];
 
