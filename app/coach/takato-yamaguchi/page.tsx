@@ -43,6 +43,18 @@ const achievements = [
       },
     ],
   },
+  {
+    title: "男子十種競技",
+    date: "2025年8月",
+    results: [
+      {
+        result: "男子十種競技 自己ベスト更新",
+        record: "6365点",
+        note: "2025年日本ランキング掲載記録（鶴岡AC）",
+        url: "https://info-ch.net/ranking-successive-2025-japan-men-decathlon/",
+      },
+    ],
+  },
 ];
 
 const profile = [
@@ -113,7 +125,7 @@ export default function CoachPage() {
       </p>
 
       <p className="mt-4 text-sm font-semibold leading-7 text-white/80">
-        十種競技 自己ベスト6350pt
+        十種競技 自己ベスト6365pt
       </p>
 
       <p className="mt-8 leading-8 text-white/70">
@@ -223,7 +235,7 @@ export default function CoachPage() {
     <div>
       <p className="text-xs font-black tracking-[0.25em] text-orange-500">PERSONAL BEST</p>
       <p className="mt-4 text-5xl font-black tracking-tight">
-        6350<span className="ml-2 text-xl text-white/60">pt</span>
+        6365<span className="ml-2 text-xl text-white/60">pt</span>
       </p>
       <p className="mt-2 text-sm text-white/60">十種競技</p>
     </div>
