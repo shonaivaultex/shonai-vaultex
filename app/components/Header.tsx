@@ -27,34 +27,36 @@ export default function Header() {
           ))}
         </nav>
 
-        <Link
-          href="/mypage"
-          prefetch
-          className="hidden items-center gap-2 rounded-md bg-orange-500 px-5 py-3 text-xs font-black tracking-[0.12em] shadow-lg shadow-orange-500/30 transition-all duration-300 hover:scale-105 hover:bg-orange-400 sm:inline-flex"
-        >
-          <UserRound aria-hidden="true" size={15} /> マイページ
-        </Link>
-        <details className="group relative lg:hidden">
-          <summary aria-label="メニューを開く" className="grid size-11 cursor-pointer list-none place-items-center border border-white/20 bg-black/20 marker:hidden"><Menu size={21} /></summary>
-          <div
-            className="fixed inset-x-0 border-t border-white/10 bg-[#090a0c] shadow-2xl"
-            style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
+        <div className="ml-auto flex items-center gap-3 lg:ml-0">
+          <Link
+            href="/mypage"
+            prefetch
+            className="hidden items-center gap-2 rounded-md bg-orange-500 px-5 py-3 text-xs font-black tracking-[0.12em] shadow-lg shadow-orange-500/30 transition-all duration-300 hover:scale-105 hover:bg-orange-400 sm:inline-flex"
           >
-            <nav
-              aria-label="Mobile navigation"
-              className="mx-auto max-w-7xl px-5 pb-8 pt-4 sm:px-8"
-              onClick={(event) => {
-                if (event.target instanceof Element && event.target.closest("a[href]")) {
-                  const menu = event.currentTarget.closest("details");
-                  if (menu) menu.open = false;
-                }
-              }}
+            <UserRound aria-hidden="true" size={15} /> マイページ
+          </Link>
+          <details className="group relative lg:hidden">
+            <summary aria-label="メニューを開く" className="grid size-11 cursor-pointer list-none place-items-center border border-white/20 bg-black/20 marker:hidden"><Menu size={21} /></summary>
+            <div
+              className="fixed inset-x-0 border-t border-white/10 bg-[#090a0c] shadow-2xl"
+              style={{ top: "calc(4rem + env(safe-area-inset-top, 0px))" }}
             >
-              {primaryNavigation.map((item) => <Link key={item.label} href={item.href} className="flex items-center justify-between border-b border-white/10 py-4 text-xl font-black tracking-[-0.03em] hover:text-orange-400"><span>{item.label}<span className="ml-3 text-sm font-bold text-white/55">{item.ja}</span></span><ArrowRight aria-hidden="true" size={18} className="text-orange-500"/></Link>)}
-              <Link href="/mypage" prefetch className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-orange-500 py-4 text-xs font-black tracking-[0.14em]"><UserRound aria-hidden="true" size={16}/>マイページ</Link>
-            </nav>
+              <nav
+                aria-label="Mobile navigation"
+                className="mx-auto max-w-7xl px-5 pb-8 pt-4 sm:px-8"
+                onClick={(event) => {
+                  if (event.target instanceof Element && event.target.closest("a[href]")) {
+                    const menu = event.currentTarget.closest("details");
+                    if (menu) menu.open = false;
+                  }
+                }}
+              >
+                {primaryNavigation.map((item) => <Link key={item.label} href={item.href} className="flex items-center justify-between border-b border-white/10 py-4 text-xl font-black tracking-[-0.03em] hover:text-orange-400"><span>{item.label}<span className="ml-3 text-sm font-bold text-white/55">{item.ja}</span></span><ArrowRight aria-hidden="true" size={18} className="text-orange-500"/></Link>)}
+                <Link href="/mypage" prefetch className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-orange-500 py-4 text-xs font-black tracking-[0.14em]"><UserRound aria-hidden="true" size={16}/>マイページ</Link>
+              </nav>
+            </div>
+          </details>
           </div>
-        </details>
       </div>
     </header>
   );
