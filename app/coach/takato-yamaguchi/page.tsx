@@ -8,20 +8,38 @@ import {
 // Competition history in chronological order; events from the same meet share a card.
 const achievements = [
   {
-    title: "東北高校新人",
-    date: "2022年",
+    title: "第27回東北高等学校新人陸上競技選手権大会",
+    date: "2022年9月",
     results: [
       {
         result: "男子八種競技 優勝",
+        record: "5231点",
+        note: "100m 11.53／走幅跳 6m34／砲丸投 10m18／400m 51.91／110mH 16.01／やり投 43m91／走高跳 1m78／1500m 4:27.99",
+        url: "https://gold.jaic.org/jaic/member/yamagata/kyougi/2022/tkshin22/rel039.html",
       },
     ],
   },
   {
-    title: "東北高校総体",
-    date: "2023年",
+    title: "インターハイ東北地区大会",
+    date: "2023年6月",
     results: [
       {
-        result: "男子八種競技 第二位",
+        result: "男子八種競技 第2位",
+        record: "5517点",
+        note: "鶴岡工業高校",
+        url: "https://www.rikujyokyogi.co.jp/archives/105714/2",
+      },
+    ],
+  },
+  {
+    title: "山形TFC混成競技記録会",
+    date: "2024年10月",
+    results: [
+      {
+        result: "男子十種競技",
+        record: "6003点",
+        note: "鶴岡AC",
+        url: "https://gold.jaic.org/jaic/member/yamagata/kyougi/2024/TFCCB24/results.pdf",
       },
     ],
   },
@@ -238,6 +256,17 @@ export default function CoachPage() {
         {achievement.results.map((entry) => (
           <div key={entry.result} className="py-3 first:pt-0 last:pb-0">
         <p className="text-lg font-bold">{entry.result}</p>
+        <p className="mt-2 text-white/80">{entry.record}</p>
+        <p className="mt-2 text-sm leading-relaxed text-white/60">{entry.note}</p>
+        <a
+          href={entry.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-block text-sm text-orange-400 underline underline-offset-4 hover:text-orange-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          aria-label={achievement.date + " " + achievement.title + " " + entry.result + "の出典（別タブ）"}
+        >
+          出典を見る
+        </a>
           </div>
         ))}
         </div>
