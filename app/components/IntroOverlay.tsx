@@ -11,9 +11,9 @@ export function IntroOverlay() {
 
   useEffect(() => {
     try {
-      if (window.localStorage.getItem(STORAGE_KEY)) return;
+      if (window.sessionStorage.getItem(STORAGE_KEY)) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        window.localStorage.setItem(STORAGE_KEY, "1");
+        window.sessionStorage.setItem(STORAGE_KEY, "1");
         return;
       }
     } catch {
@@ -23,7 +23,7 @@ export function IntroOverlay() {
     const fadeTimer = window.setTimeout(() => setLeaving(true), 2400);
     const hideTimer = window.setTimeout(() => {
       setVisible(false);
-      try { window.localStorage.setItem(STORAGE_KEY, "1"); } catch {}
+      try { window.sessionStorage.setItem(STORAGE_KEY, "1"); } catch {}
     }, 2900);
     return () => { window.clearTimeout(fadeTimer); window.clearTimeout(hideTimer); };
   }, []);
@@ -32,7 +32,7 @@ export function IntroOverlay() {
 
   const skip = () => {
     setLeaving(true);
-    try { window.localStorage.setItem(STORAGE_KEY, "1"); } catch {}
+    try { window.sessionStorage.setItem(STORAGE_KEY, "1"); } catch {}
     window.setTimeout(() => setVisible(false), 350);
   };
 
