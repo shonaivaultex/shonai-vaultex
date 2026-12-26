@@ -1,6 +1,6 @@
 "use client";
 
-import { Dumbbell, Mail, MapPin, Phone, Trophy, Users } from "lucide-react";
+import { CalendarCheck, Dumbbell, Mail, MapPin, Phone, TrendingUp, Trophy, Users } from "lucide-react";
 import Hero from "./components/Hero";
 import { useEffect, useState } from "react";
 import { ContactLine } from "./components/ui/ContactLine";
@@ -153,8 +153,24 @@ export default function HomePage() {
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="mt-7 max-w-md text-sm font-medium leading-7 text-black/70">
-                開催予定の確認と参加申込みはマイページから。記録や動画は必要な時だけ使えます。
+                登録後はマイページで、予定・記録・成長をまとめて確認できます。
               </p>
+              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+                {[
+                  { icon: CalendarCheck, title: "予定と申込み", text: "開催案内を確認して、参加申込み・出欠回答ができます。" },
+                  { icon: Trophy, title: "記録とランキング", text: "大会記録を登録し、累計・学年別ランキングで確認できます。" },
+                  { icon: TrendingUp, title: "成長の振り返り", text: "練習記録や測定結果を残して、変化を振り返れます。" },
+                ].map((item, i) => (
+                  <div key={item.title} className="rounded-2xl border border-black/15 bg-white/20 p-5">
+                    <div className="flex items-center justify-between">
+                      <item.icon aria-hidden="true" size={26} />
+                      <span className="text-[10px] font-black tracking-[.2em] text-black/45">0{i + 1}</span>
+                    </div>
+                    <h3 className="mt-4 text-sm font-black">{item.title}</h3>
+                    <p className="mt-2 text-xs font-medium leading-6 text-black/65">{item.text}</p>
+                  </div>
+                ))}
+              </div>
               <div className="mt-9 flex flex-wrap gap-3">
                 <CtaLink href="https://line.me/R/ti/p/@082fhyco" variant="outline">参加・体験を相談する</CtaLink>
                 <CtaLink href="/mypage">登録済みの方：マイページを開く</CtaLink>
