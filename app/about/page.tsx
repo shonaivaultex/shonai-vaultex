@@ -154,8 +154,8 @@ export default function AboutPage() {
         <Accordion index="09" label="MESSAGE" title={<span>代表メッセージ</span>} subtitle="代表コーチの思い">
           <div>
             <blockquote className="text-3xl font-black leading-[1.25] tracking-[-0.04em] sm:text-4xl md:text-5xl">「できるかどうか」ではなく、<br /><span className="text-orange-500">「やってみたい」</span>から始めよう。</blockquote>
-            <div className="mt-10 max-w-2xl space-y-5 text-base leading-8 text-white/65"><p>私自身、小学生の頃から自分の記録や成長を残せていたら、もっと自分を知ることができたと思っています。そして、競技を続けたくても、身近な環境が合わないことで諦めてしまう人も見てきました。</p><p>だからVAULTEXを、誰もが自分に合う関わり方を見つけ、安心して挑戦を続けられる場所にしたい。競技を通して得た経験が、人生を少し豊かにする。そんな時間を、コーチ陣と仲間と一緒につくっていきます。</p></div>
-            <p className="mt-10 text-sm font-bold tracking-[.12em] text-white/80">SHONAI VAULTEX　代表</p>
+            <div className="mt-10 max-w-2xl space-y-5 text-base leading-8 text-white/65"><p>私自身、小学生の頃に地元のジュニアクラブで陸上を始め、今も走幅跳の競技者として跳び続けています。学校では保健体育の教員として、陸上部の顧問をしています。競技者として、指導者として、この地域で陸上に関わり続ける中で感じてきたのは、続けたい気持ちがあっても、環境が合わないことで諦めてしまう人が少なくないということです。</p><p>指導の場で大切にしているのは、一方的に答えを与えることではありません。「どう思う？」と問いかけ、競技者自身が考えて行動できるようになること。その積み重ねが、記録だけでなく、自分の人生を自分で切り開く力にもつながると考えています。</p><p>SHONAI VAULTEXは、誰もが安心して、自分のペースで挑戦を続けられる陸上競技環境をつくるためのクラブです。種目や記録、経験にとらわれず、それぞれの「やってみたい」から始められる場所を、庄内から育てていきます。</p></div>
+            <p className="mt-10 text-sm font-bold tracking-[.12em] text-white/80">SHONAI VAULTEX　代表　宮内勝史</p>
           </div>
         </Accordion>
       </section>
