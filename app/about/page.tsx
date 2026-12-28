@@ -14,9 +14,9 @@ const purposes = [
 const values = ["挑戦", "自主性", "継続性", "安心感", "地域との共存", "科学的根拠", "一人ひとりの成長"] as const;
 
 const approaches = [
-  ["UNDERSTAND", "まず、あなたを知る", "公式LINEの相談から、経験や生活リズムを確認。型にはめず、合う目標と進み方を一緒に考えます。面談もできます。"],
+  ["UNDERSTAND", "まず、あなたを知る", "公式LINEの相談から、経験や生活リズム、動きの特性を確認。型にはめず、適性に合った種目と進み方を一緒に考えます。面談もできます。"],
   ["CONNECT", "自然に輪へ入れる", "共通の練習や準備・計測を通して、初めてでも関わりやすく。一人の時間も大切にします。"],
-  ["IMPROVE", "感覚と根拠で伸ばす", "測定データや動作分析、研究知見を組み合わせ、納得して取り組める指導を。"],
+  ["IMPROVE", "感覚と根拠で伸ばす", "測定データや動作分析、研究知見を組み合わせ、幅広い専門種目の選手・コーチが納得して取り組める指導をサポートします。"],
   ["PREPARE", "安心して本番へ向かう", "否定ではなく、必要な準備を一つずつ。不安を小さくして本番へ。"],
 ] as const;
 
@@ -84,7 +84,7 @@ export default function AboutPage() {
         <Accordion index="03" label="HOW WE COACH" title={<span>一人ひとりを知ることから、<br /><span className="text-orange-500">すべてが始まる。</span></span>} subtitle="指導の方針">
           <div>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <p className="max-w-3xl text-sm leading-7 text-white/55 lg:col-span-12">少人数制で、一人ひとりの競技経験や目標に合わせた指導を。単に練習を提供するのではなく、選手自身が考え、実践し、振り返ることで主体的に成長できる指導を目指します。</p>
+            <p className="max-w-3xl text-sm leading-7 text-white/55 lg:col-span-12">少人数制で、一人ひとりの動きの特性を理解し、適性に合った種目を提案します。本人がやりたいと思う種目への挑戦を、幅広い専門種目の選手・コーチがサポート。単に練習を提供するのではなく、「どう思う？」と問いかけ、選手自身が考え、実践し、振り返ることで主体的に成長できる指導を目指します。</p>
           </div>
           <div className="mt-14 grid gap-4 md:grid-cols-2">
             {approaches.map(([label, title, text], index) => <article key={label} className="rounded-3xl border border-white/10 bg-black/20 p-7 sm:p-9"><div className="flex justify-between"><p className="text-xs font-black tracking-[.22em] text-orange-500">{label}</p><span className="text-xs font-black text-white/25">0{index + 1}</span></div><h3 className="mt-8 text-2xl font-black sm:text-3xl">{title}</h3><p className="mt-5 text-sm leading-7 text-white/60">{text}</p></article>)}
