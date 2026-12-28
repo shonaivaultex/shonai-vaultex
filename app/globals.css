@@ -98,18 +98,16 @@ button:not(:disabled):active, a[href]:active {
 }
 
 /* Accordion hover: closed sections light up in Shonai Orange (2026-12-29) */
-.accordion-section { transition: background-color .35s ease; }
-.accordion-head, .accordion-head * { transition: color .35s ease, border-color .35s ease, background-color .35s ease, transform .3s ease; }
+.accordion-section { transition: background-color .9s ease-out; }
+.accordion-head, .accordion-head * { transition: color .6s ease-out, border-color .6s ease-out, background-color .6s ease-out, transform .3s ease; }
 @media (hover: hover) {
-  .accordion-section[data-open="false"]:hover { background-color: #f26d21; }
-  .accordion-section[data-open="false"]:hover .accordion-head,
-  .accordion-section[data-open="false"]:hover .accordion-head * { color: #090a0c !important; border-color: rgba(9,10,12,.45) !important; }
-  .accordion-section[data-open="false"]:hover .accordion-head span[aria-hidden="true"].h-px { background-color: #090a0c !important; }
-  .accordion-section[data-open="true"]:hover { background-color: #101216; }
+  /* Black base with a thin wash of Shonai Orange on hover */
+  .accordion-section[data-open="false"]:hover { background-color: #26170e; }
+  .accordion-section[data-open="true"]:hover { background-color: #17110d; }
 }
 
-/* Watermark label rises behind the heading on hover */
-.accordion-watermark { color: rgba(0,0,0,.28); opacity: 0; transform: translateY(calc(-50% + 28px)) scale(.985); transition: opacity .45s ease, transform .45s ease; }
+/* Watermark label slowly fades in behind the heading on hover */
+.accordion-watermark { color: rgba(242,109,33,.14); opacity: 0; transform: translateY(calc(-50% + 14px)) scale(.99); transition: opacity .95s ease-out, transform .95s ease-out; }
 @media (hover: hover) {
   .accordion-section:hover .accordion-watermark { opacity: 1; transform: translateY(-50%) scale(1); }
   .accordion-section[data-open="true"] .accordion-watermark { color: rgba(242,109,33,.10); }
