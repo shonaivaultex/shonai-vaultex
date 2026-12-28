@@ -6,14 +6,14 @@ import { Accordion } from "../components/Accordion";
 export const metadata: Metadata = {
   title: "よくある質問",
   description:
-    "SHONAI VAULTEXへの参加・体験、対象年齢、会費、活動場所についてのよくある質問をまとめました。",
+    "SHONAI VAULTEXへの参加・体験、対象年齢、費用、活動場所についてのよくある質問をまとめました。",
 };
 
 const faqs: { question: string; answer: string }[] = [
   {
     question: "どんな人が参加できますか？",
     answer:
-      "2027年度トライアルは中学生以上が対象です。初心者、部活・クラブと両立したい方、再開したい方も歓迎します。小学生向け定期コースは募集対象外です。",
+      "2027年度トライアルは中学生以上が対象です。初心者、部活・クラブと両立したい方、再開したい方も歓迎します。小学生年代は準備中で、SRKジュニアクラブへの指導協力から始める予定です。",
   },
   {
     question: "陸上競技の経験がなくても大丈夫ですか？",

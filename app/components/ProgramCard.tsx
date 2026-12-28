@@ -37,6 +37,12 @@ export function ProgramCard({
           {program.number}
         </div>
 
+        {program.status ? (
+          <div className="absolute right-6 top-6 rounded-full border border-white/25 bg-black/55 px-3 py-1 text-[11px] font-black tracking-[0.12em] text-white/85">
+            {program.status}
+          </div>
+        ) : null}
+
         {/* 英語タイトル */}
         <div className="absolute bottom-6 left-6">
           <p className="text-4xl font-black tracking-[-0.05em]">

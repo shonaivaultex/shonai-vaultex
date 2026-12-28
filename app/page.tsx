@@ -114,7 +114,7 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-sm leading-7 text-white/60">小学生向け定期コースは募集対象外です。今後は体制が整い次第ご案内します。</p>
+          <p className="mt-6 text-sm leading-7 text-white/60">小学生年代は準備中で、SRKジュニアクラブへの指導協力から始める予定です。</p>
           <div className="mt-8 rounded-2xl border border-emerald-400/25 bg-emerald-400/[.05] p-6 sm:p-8">
             <p className="text-xs font-black tracking-[0.18em] text-emerald-300">GROW WITH US｜一緒に育てる</p>
             <h3 className="mt-3 text-xl font-black">継続して陸上を楽しみたい方へ</h3>
@@ -131,7 +131,7 @@ export default function HomePage() {
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {[
               { year: "2027", title: "試行期間", period: "2027年4月〜2028年3月", fee: "参加費制を想定", rows: [["対象", "中学生以上（小学生定期コースは対象外）"], ["開催", "土日中心・不定期"], ["参加", "事前申込制・各回定員あり"], ["費用", "参加費制を想定（金額は確定次第お知らせします。初回体験は無料の予定）。運営体制・費用は2027年3月中に確定予定です"]] },
-              { year: "2028", title: "正式運営予定", period: "2028年4月〜", fee: "費用は未定", rows: [["対象", "正式会員として改めて登録"], ["開催", "定期開催・平日セッション拡充を予定"], ["参加", "内容を確認のうえ登録"], ["費用", "2027年度の活動状況を踏まえて決定し、正式入会前にご案内します"]] },
+              { year: "2028", title: "正式運営予定", period: "2028年4月〜", fee: "費用は未定", rows: [["対象", "正式会員として改めて登録"], ["開催", "2027年度の活動状況を踏まえて決定"], ["参加", "内容を確認のうえ登録"], ["費用", "2027年度の活動状況を踏まえて決定し、正式入会前にご案内します"]] },
             ].map((season) => <article key={season.year} className="rounded-3xl border border-orange-500/25 bg-[#111317] p-6 sm:p-8">
               <p className="text-xs font-black tracking-[0.18em] text-orange-400">{season.year} SEASON｜{season.year}年度</p>
               <h3 className="mt-3 text-xl font-black">{season.title}</h3>
