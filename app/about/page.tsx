@@ -84,7 +84,7 @@ export default function AboutPage() {
         <Accordion index="03" label="HOW WE COACH" title={<span>一人ひとりを知ることから、<br /><span className="text-orange-500">すべてが始まる。</span></span>} subtitle="指導の方針">
           <div>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <p className="max-w-3xl text-sm leading-7 text-white/55 lg:col-span-12">少人数制で、一人ひとりの動きの特性を理解し、適性に合った種目を提案します。本人がやりたいと思う種目への挑戦を、幅広い専門種目の選手・コーチがサポート。単に練習を提供するのではなく、「どう思う？」と問いかけ、選手自身が考え、実践し、振り返ることで主体的に成長できる指導を目指します。</p>
+            <p className="max-w-3xl text-sm leading-7 text-white/55 lg:col-span-12">一人ひとりの動きの特性を理解し、適性に合った種目を提案します。本人がやりたいと思う種目への挑戦を、幅広い専門種目の選手・コーチがサポート。単に練習を提供するのではなく、「どう思う？」と問いかけ、選手自身が考え、実践し、振り返ることで主体的に成長できる指導を目指します。</p>
           </div>
           <div className="mt-14 grid gap-4 md:grid-cols-2">
             {approaches.map(([label, title, text], index) => <article key={label} className="rounded-3xl border border-white/10 bg-black/20 p-7 sm:p-9"><div className="flex justify-between"><p className="text-xs font-black tracking-[.22em] text-orange-500">{label}</p><span className="text-xs font-black text-white/25">0{index + 1}</span></div><h3 className="mt-8 text-2xl font-black sm:text-3xl">{title}</h3><p className="mt-5 text-sm leading-7 text-white/60">{text}</p></article>)}
