@@ -95,7 +95,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-white/10">
-        <Accordion index="04" label="FOR EVERY STAGE" title={<span>年齢ではなく、<br /><span className="text-orange-500">今の目的から考える。</span></span>} subtitle="年代ごとの関わり方">
+        <Accordion index="04" label="FOR EVERY STAGE" title={<span><span className="text-orange-500">年代ごとの関わり方。</span></span>} subtitle="">
           <div>
           <div className="grid gap-4 lg:grid-cols-3">
             {stages.map(([label, title, headline, text]) => <article key={label} className="flex min-h-[22rem] flex-col border border-white/10 bg-[#0d0f12] p-7 sm:p-8"><p className="text-xs font-black tracking-[.22em] text-orange-500">{label}</p><h3 className="mt-4 text-xl font-black">{title}</h3><p className="mt-auto pt-12 text-2xl font-black leading-snug">{headline}</p><p className="mt-5 text-sm leading-7 text-white/55">{text}</p></article>)}
