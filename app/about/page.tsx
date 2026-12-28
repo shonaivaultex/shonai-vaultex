@@ -58,7 +58,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-white/10">
-        <Accordion index="01" label="WHY WE EXIST" title={<span><span className="text-orange-500">やりたい種目に挑戦できる。</span></span>} subtitle="">
+        <Accordion index="01" label="WHY WE EXIST" title={<span><span className="text-white">やりたい種目に挑戦できる。</span></span>} subtitle="">
           <div>
             <div className="max-w-3xl space-y-6 text-base leading-8 text-white/65 sm:text-lg">
               <p>陸上競技の魅力は、短距離・跳躍・投てき・中長距離と、種目の選択肢の多さにあります。SHONAI VAULTEXは、その選択肢を最大限に活かし、自分のやりたい種目を選んで挑戦できるクラブを目指します。庄内の既存クラブや学校の部活動と共存しながら、進学・就職で環境が変わっても競技を続けられる場所として。</p>
@@ -72,7 +72,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-white/10">
-        <Accordion index="02" label="THE NAME" title={<span className="text-3xl font-black tracking-[-0.04em] sm:text-5xl">VAULT × VORTEX.</span>} subtitle="名前の由来">
+        <Accordion index="02" label="THE NAME" title={<span className="text-3xl font-black tracking-[-0.04em] text-white sm:text-5xl">VAULT × VORTEX.</span>} subtitle="名前の由来">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-20">
             <p className="text-2xl font-black leading-snug lg:col-span-5">「VAULT（跳躍）」と<br />「VORTEX（渦・旋風）」を<br /><span className="text-orange-500">組み合わせた名前です。</span></p>
             <p className="max-w-2xl text-base leading-8 text-white/65 sm:text-lg lg:col-span-7">選手・指導者・保護者・地域企業を巻き込み、庄内に新たな旋風を起こしたい。そんな思いを込めています。我々コーチ陣も競技者として先陣を切って、周りを巻き込みながら庄内を盛り上げます。</p>
@@ -81,7 +81,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-white/10 bg-[#0d0f12]">
-        <Accordion index="03" label="HOW WE COACH" title={<span><span className="text-orange-500">指導の方針。</span></span>} subtitle="">
+        <Accordion index="03" label="HOW WE COACH" title={<span><span className="text-white">指導の方針。</span></span>} subtitle="">
           <div>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <p className="max-w-3xl text-sm leading-7 text-white/55 lg:col-span-12">一人ひとりの動きの特性を理解し、適性に合った種目を提案します。本人がやりたいと思う種目への挑戦を、幅広い専門種目の選手・コーチがサポート。単に練習を提供するのではなく、「どう思う？」と問いかけ、選手自身が考え、実践し、振り返ることで主体的に成長できる指導を目指します。</p>
@@ -95,7 +95,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-white/10">
-        <Accordion index="04" label="FOR EVERY STAGE" title={<span><span className="text-orange-500">年代ごとの関わり方。</span></span>} subtitle="">
+        <Accordion index="04" label="FOR EVERY STAGE" title={<span><span className="text-white">年代ごとの関わり方。</span></span>} subtitle="">
           <div>
           <div className="grid gap-4 lg:grid-cols-3">
             {stages.map(([label, title, headline, text]) => <article key={label} className="flex min-h-[22rem] flex-col border border-white/10 bg-[#0d0f12] p-7 sm:p-8"><p className="text-xs font-black tracking-[.22em] text-orange-500">{label}</p><h3 className="mt-4 text-xl font-black">{title}</h3><p className="mt-auto pt-12 text-2xl font-black leading-snug">{headline}</p><p className="mt-5 text-sm leading-7 text-white/55">{text}</p></article>)}
@@ -107,7 +107,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-white/10">
-        <Accordion index="05" label="WITH THE REGION" title={<span><span className="text-orange-500">地域とともに。</span></span>} subtitle="">
+        <Accordion index="05" label="WITH THE REGION" title={<span><span className="text-white">地域とともに。</span></span>} subtitle="">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-20">
             <p className="text-2xl font-black leading-snug lg:col-span-5">既存のクラブを置き換えるのではなく、<span className="text-orange-500">補い合う。</span></p>
             <div className="max-w-2xl space-y-5 text-base leading-8 text-white/65 lg:col-span-7">
@@ -120,7 +120,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-white/10">
-        <Accordion index="06" label="SAFETY FIRST" title={<span><span className="text-orange-500">安全管理。</span></span>} subtitle="">
+        <Accordion index="06" label="SAFETY FIRST" title={<span><span className="text-white">安全管理。</span></span>} subtitle="">
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-20">
             <p className="text-2xl font-black leading-snug lg:col-span-5">安全条件が整わない場合は、<span className="text-orange-500">活動を実施しません。</span></p>
             <p className="max-w-2xl text-base leading-8 text-white/65 lg:col-span-7">未成年者を対象とする活動のため、安全管理を最優先にします。スポーツ安全保険への加入、施設・用具の安全確認、保護者への連絡体制、緊急時の対応、悪天候時の中止基準を整えたうえで活動します。</p>
@@ -129,7 +129,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-white/10 bg-[#0d0f12]">
-        <Accordion index="07" label="OUR PROMISE" title={<span><span className="text-orange-500">大切にしていること。</span></span>} subtitle="">
+        <Accordion index="07" label="OUR PROMISE" title={<span><span className="text-white">大切にしていること。</span></span>} subtitle="">
           <div>
             <p className="max-w-2xl text-base leading-8 text-white/65 sm:text-lg">コーチが一方的に正解を押し付けるのではなく、「どう思う？」と問いかけ、本人の言葉を聞き、根拠を伝え、納得できる道を一緒に選びます。仲間と協力する時間と、自分自身に向き合う時間の両方を大切にします。</p>
             <ul className="mt-10 flex flex-wrap gap-3">
@@ -140,7 +140,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-white/10">
-        <Accordion index="08" label="OUR ROADMAP" title={<span><span className="text-orange-500">これからの歩み。</span></span>} subtitle="">
+        <Accordion index="08" label="OUR ROADMAP" title={<span><span className="text-white">これからの歩み。</span></span>} subtitle="">
           <div>
           <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {roadmap.map(([period, title, text], index) => <li key={period} className="relative rounded-3xl border border-white/10 bg-[#0d0f12] p-7"><p className="text-xs font-black tracking-[.22em] text-orange-500">{period}</p><h3 className="mt-6 text-2xl font-black">{title}</h3><p className="mt-4 text-sm leading-7 text-white/55">{text}</p>{index < roadmap.length - 1 && <span aria-hidden="true" className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-xl font-black text-orange-500 xl:block">→</span>}</li>)}
@@ -151,7 +151,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-white/10">
-        <Accordion index="09" label="MESSAGE" title={<span><span className="text-orange-500">代表メッセージ。</span></span>} subtitle="">
+        <Accordion index="09" label="MESSAGE" title={<span><span className="text-white">代表メッセージ。</span></span>} subtitle="">
           <div>
             <blockquote className="text-3xl font-black leading-[1.25] tracking-[-0.04em] sm:text-4xl md:text-5xl">「できるかどうか」ではなく、<br /><span className="text-orange-500">「やってみたい」</span>から始めよう。</blockquote>
             <div className="mt-10 max-w-2xl space-y-5 text-base leading-8 text-white/65"><p>私自身、小学生の頃から自分の記録や成長を残せていたら、もっと自分を知ることができたと思っています。そして、競技を続けたくても、身近な環境が合わないことで諦めてしまう人も見てきました。</p><p>だからVAULTEXを、誰もが自分に合う関わり方を見つけ、安心して挑戦を続けられる場所にしたい。競技を通して得た経験が、人生を少し豊かにする。そんな時間を、コーチ陣と仲間と一緒につくっていきます。</p></div>
