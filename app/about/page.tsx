@@ -61,7 +61,7 @@ export default function AboutPage() {
         <Accordion index="01" label="WHY WE EXIST" title={<span>やりたい種目を、<br /><span className="text-orange-500">諦めなくていい庄内へ。</span></span>} subtitle="目指す場所">
           <div>
             <div className="max-w-3xl space-y-6 text-base leading-8 text-white/65 sm:text-lg">
-              <p>庄内では、指導者や練習環境の不足により、やりたい種目に取り組めない選手や、進学・就職を機に競技を続けることが難しくなる選手がいます。</p>
+              <p>陸上競技の魅力は、短距離・跳躍・投てき・中長距離と、種目の選択肢の多さにあります。SHONAI VAULTEXは、その選択肢を最大限に活かし、自分のやりたい種目を選んで挑戦できるクラブを目指します。庄内の既存クラブや学校の部活動と共存しながら、進学・就職で環境が変わっても競技を続けられる場所として。</p>
               <p>SHONAI VAULTEXの理念は、<span className="font-bold text-white">「誰もが安心して、自分のペースで挑戦を続けられる陸上競技環境をつくる」</span>こと。単に陸上競技を教えるクラブではなく、年齢や環境が変わっても競技を続けられる場所を目指します。</p>
             </div>
             <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -89,7 +89,7 @@ export default function AboutPage() {
           <div className="mt-14 grid gap-4 md:grid-cols-2">
             {approaches.map(([label, title, text], index) => <article key={label} className="rounded-3xl border border-white/10 bg-black/20 p-7 sm:p-9"><div className="flex justify-between"><p className="text-xs font-black tracking-[.22em] text-orange-500">{label}</p><span className="text-xs font-black text-white/25">0{index + 1}</span></div><h3 className="mt-8 text-2xl font-black sm:text-3xl">{title}</h3><p className="mt-5 text-sm leading-7 text-white/60">{text}</p></article>)}
           </div>
-          <p className="mt-10 max-w-3xl text-sm leading-7 text-white/55">指導体制は、短距離・跳躍・混成など複数種目の選手兼コーチとコーチによる計7名を想定しています。棒高跳やハンマー投など、地域で指導者や設備の確保が難しい種目にも、将来的に取り組める環境を整えていきます。</p>
+          <p className="mt-10 max-w-3xl text-sm leading-7 text-white/55">指導体制は、短距離・跳躍・混成など複数種目の選手兼コーチとコーチによる計7名を想定しています。棒高跳やハンマー投など、種目の選択肢をさらに広げられるよう、将来的に取り組める環境を整えていきます。</p>
           </div>
         </Accordion>
       </section>
