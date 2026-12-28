@@ -79,15 +79,20 @@ export function Accordion({
   }
 
   return (
-    <section id={id} className={`group scroll-mt-20 bg-[#090a0c] transition-colors duration-300 [@media(hover:hover)]:hover:bg-[#101216] ${className}`}>
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <section id={id} className={`accordion-section group relative overflow-hidden scroll-mt-20 bg-[#090a0c] ${className}`} data-open={open}>
+      {label && (
+        <span aria-hidden="true" className="accordion-watermark pointer-events-none absolute -right-4 top-1/2 select-none whitespace-nowrap text-[22vw] font-black leading-none tracking-[-0.04em] sm:text-[13rem]">
+          {label}
+        </span>
+      )}
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <h2>
           <button
             type="button"
             aria-expanded={open}
             aria-controls={panelId}
             onClick={() => setOpen((v) => !v)}
-            className="flex w-full items-center justify-between gap-4 py-8 text-left sm:py-10"
+            className="accordion-head flex w-full items-center justify-between gap-4 py-8 text-left sm:py-10"
           >
             <span className="block transition-transform duration-300 [@media(hover:hover)]:group-hover:-translate-y-1">
               {label && (
