@@ -107,9 +107,9 @@ button:not(:disabled):active, a[href]:active {
 }
 
 /* Watermark label slowly fades in behind the heading on hover */
-.accordion-watermark { color: rgba(242,109,33,.22); opacity: 0; transform: translateY(calc(-50% + 14px)) scale(.99); transition: opacity .95s ease-out, transform .95s ease-out; }
+.accordion-watermark { color: rgba(242,109,33,.14); opacity: 0; transform: translateY(calc(-50% + 14px)) scale(.99); transition: opacity .95s ease-out, transform .95s ease-out; }
 @media (hover: hover) {
   .accordion-section:hover .accordion-watermark { opacity: 1; transform: translateY(-50%) scale(1); }
-  .accordion-section[data-open="true"] .accordion-watermark { color: rgba(242,109,33,.16); }
+  .accordion-section[data-open="true"] .accordion-watermark { color: rgba(242,109,33,.10); }
   .accordion-section[data-open="true"]:hover .accordion-watermark { opacity: 1; }
 }
