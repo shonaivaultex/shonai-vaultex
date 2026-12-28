@@ -49,11 +49,12 @@ export default function Hero() {
               <span className="h-px w-10 bg-orange-500" />
               ATHLETICS CLUB / SHONAI, YAMAGATA<span className="tracking-normal text-white/60">山形・庄内の陸上クラブ</span>
             </p>
-            <h1 className="mt-7 max-w-6xl text-[clamp(2rem,5.6vw,5.8rem)] font-black leading-[0.84] tracking-[-0.085em]">
-              <span className="block text-white">YOUR PACE.</span>
-              <span className="block text-orange-500">YOUR CHALLENGE.</span>
+            <h1 className="mt-7 max-w-6xl text-[clamp(2.6rem,8vw,7.5rem)] font-black leading-[0.84] tracking-[-0.085em]">
+              <span className="block text-white">SHONAI</span>
+              <span className="block text-orange-500">VAULTEX</span>
             </h1>
-            <p className="mt-7 text-xl font-black tracking-[-0.04em] text-white sm:text-3xl">自分のペースで、挑戦できる場所。</p>
+            <p className="mt-6 text-xs font-black tracking-[0.3em] text-white/70">YOUR PACE. YOUR CHALLENGE.</p>
+            <p className="mt-4 text-xl font-black tracking-[-0.04em] text-white sm:text-3xl">庄内から、全日本へ。自分のペースで挑戦できる場所。</p>
             <p className="mt-5 max-w-xl text-sm font-bold leading-7 text-orange-300">2027年度｜トライアル活動を開催予定<br />土日中心・不定期／事前申込制・各回定員あり<br />運営体制・費用は2027年3月中に確定予定（参加費制を想定）</p>
           </div>
 
@@ -65,8 +66,8 @@ export default function Hero() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-3 sm:mt-12">
-          <CtaLink href="https://line.me/R/ti/p/@082fhyco" className="bg-orange-500 text-black hover:bg-white">参加・体験を相談する</CtaLink>
-          <CtaLink href="#program" variant="outline" className="border-white/35 text-white">2027年度の活動について</CtaLink>
+          <CtaLink href="https://line.me/R/ti/p/@082fhyco" className="bg-orange-500 text-black hover:bg-white">公式LINEで相談</CtaLink>
+          <CtaLink href="/program" variant="outline" className="border-white/35 text-white">2027トライアルについて</CtaLink>
           <p className="w-full text-sm text-white/65">初めての方は公式LINEへ。登録済みの方は<Link href="/mypage" className="ml-1 underline underline-offset-4">マイページを開く</Link>。</p>
           <p className="ml-auto hidden text-[10px] font-black tracking-[0.3em] text-white/40 md:block">EST. 2026 / SHONAI / JAPAN</p>
         </div>

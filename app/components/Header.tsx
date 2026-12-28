@@ -27,7 +27,13 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 lg:ml-0">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:ml-0">
+          <a
+            href="https://line.me/R/ti/p/@082fhyco"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-orange-500/70 px-3 py-2.5 text-[11px] font-black tracking-[0.08em] text-orange-400 transition-all duration-300 hover:bg-orange-500 hover:text-black sm:px-4 sm:text-xs"
+          >
+            公式LINEで相談
+          </a>
           <Link
             href="/mypage"
             prefetch

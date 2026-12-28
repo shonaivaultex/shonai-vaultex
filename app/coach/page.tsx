@@ -10,6 +10,7 @@ const coaches = [
     image: "/coach-large.jpg",
     href: "/coach/masashi-miyauchi",
     specialty: ["走幅跳", "短距離", "投てき"],
+    pb: { event: "走幅跳 PB", value: "7m81" },
   },
   {
     name: "山口 天翔",
@@ -19,6 +20,7 @@ const coaches = [
     image: "/coming-soon.jpg",
     href: "/coach/takato-yamaguchi",
     specialty: ["十種競技", "ハードル", "やり投げ", "砲丸投げ"],
+    pb: { event: "十種競技 PB", value: "6365pt" },
   },
 ];
 
@@ -94,6 +96,12 @@ export default function CoachPage() {
                 <h2 className="mt-4 text-4xl font-black">
                   {coach.name}
                 </h2>
+                {coach.pb && (
+                  <div className="mt-6 flex items-end gap-3">
+                    <p className="text-5xl font-black leading-none tracking-[-0.04em] text-orange-500 sm:text-6xl">{coach.pb.value}</p>
+                    <p className="pb-1 text-[10px] font-black tracking-[0.2em] text-white/50">{coach.pb.event}</p>
+                  </div>
+                )}
                 <div className="mt-6 flex flex-wrap gap-2">
 
   {coach.specialty.map((item) => (
