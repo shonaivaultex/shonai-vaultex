@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "プログラム",
-  description: "SHONAI VAULTEXの年代カテゴリー（JUNIOR／YOUTH／ELITE／MASTERS）をご案内します。2027年度トライアル活動は中学生以上が対象です。",
+  description: "SHONAI VAULTEXの年代カテゴリー（YOUTH／ELITE／MASTERS）をご案内します。2027年度トライアル活動は中学生以上が対象です。JUNIOR（小学生年代）は準備中です。",
 };
 
 export default function ProgramIndexPage() {
@@ -38,7 +38,7 @@ export default function ProgramIndexPage() {
         <div className="mb-10 max-w-3xl rounded-2xl border border-orange-500/25 bg-orange-500/[.05] p-6">
           <p className="text-xs font-black tracking-[0.2em] text-orange-400">ABOUT ATHLETE CATEGORY｜カテゴリーについて</p>
           <p className="mt-3 text-sm leading-7 text-white/65">カテゴリーは年代の区分です。上下関係や昇格制度ではありません。</p>
-          <p className="mt-3 text-sm leading-7 text-white/65">2027年度トライアルは中学生以上が対象です。運営体制・費用は2027年3月中に確定予定で、現在は参加費制（初回体験無料）を想定しています。JUNIOR（小学生）定期コースは募集対象外です。</p>
+          <p className="mt-3 text-sm leading-7 text-white/65">2027年度トライアルは中学生以上が対象で、土日中心・不定期・事前申込制です。運営体制・費用は2027年3月中に確定予定で、参加費制を想定し金額は確定次第お知らせします（初回体験は無料の予定）。JUNIOR（小学生年代）は準備中で、SRKジュニアクラブへの指導協力から始める予定です。</p>
         </div>
         <p className="mb-6 text-xs font-black tracking-[0.28em] text-white/45">{programs.length.toString().padStart(2, "0")} CATEGORIES｜カテゴリー一覧</p>
         <div className="border-y border-white/10">
