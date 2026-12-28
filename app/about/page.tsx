@@ -22,7 +22,7 @@ const approaches = [
 
 const stages = [
   ["JUNIOR", "小学生", "楽しみながら、可能性に出会う。", "小学生年代は、既存のSRKジュニアクラブへの指導協力から始める予定です。VAULTEX独自の募集とは区別します。"],
-  ["YOUTH", "中学生・高校生", "環境を理由に、諦めなくていい。", "学校や所属先に関係なく、自分のやりたい種目に取り組める環境を。短距離・長距離・ハードル・跳躍・投てき・混成まで、特定の種目に限定しません。"],
+  ["YOUTH", "中学生・高校生", "やりたい種目に、挑戦できる。", "学校や所属先に関係なく、自分のやりたい種目に取り組める環境を。短距離・長距離・ハードル・跳躍・投てき・混成まで、特定の種目に限定しません。"],
   ["ELITE / MASTERS", "大学生・一般", "現役選手とともに、続けていく。", "2027シーズンは社会人チームとして団体登録し、4×100mリレーと個人種目での全日本出場を目標に活動します。コーチ自身が現役選手として挑戦し、その経験を育成年代へ還元します。"],
 ] as const;
 
@@ -58,7 +58,7 @@ export default function AboutPage() {
       </section>
 
       <section className="border-b border-white/10">
-        <Accordion index="01" label="WHY WE EXIST" title={<span>やりたい種目を、<br /><span className="text-orange-500">諦めなくていい庄内へ。</span></span>} subtitle="目指す場所">
+        <Accordion index="01" label="WHY WE EXIST" title={<span>やりたい種目に、<br /><span className="text-orange-500">挑戦できる庄内へ。</span></span>} subtitle="目指す場所">
           <div>
             <div className="max-w-3xl space-y-6 text-base leading-8 text-white/65 sm:text-lg">
               <p>陸上競技の魅力は、短距離・跳躍・投てき・中長距離と、種目の選択肢の多さにあります。SHONAI VAULTEXは、その選択肢を最大限に活かし、自分のやりたい種目を選んで挑戦できるクラブを目指します。庄内の既存クラブや学校の部活動と共存しながら、進学・就職で環境が変わっても競技を続けられる場所として。</p>
