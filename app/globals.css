@@ -113,3 +113,10 @@ button:not(:disabled):active, a[href]:active {
   .accordion-section[data-open="true"] .accordion-watermark { color: rgba(242,109,33,.10); }
   .accordion-section[data-open="true"]:hover .accordion-watermark { opacity: 1; }
 }
+/* Thin orange line sweeps along the section's bottom edge on hover */
+.accordion-section::after { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; pointer-events: none; background: linear-gradient(90deg, rgba(242,109,33,0), rgba(242,109,33,.55) 18%, rgba(242,109,33,.55) 82%, rgba(242,109,33,0)); opacity: 0; transform: scaleX(0); transform-origin: left center; transition: transform .9s ease-out, opacity .9s ease-out; }
+.accordion-head span[class*="h-px"] { transition: width .6s ease-out, background-color .6s ease-out; }
+@media (hover: hover) {
+  .accordion-section:hover::after { opacity: 1; transform: scaleX(1); }
+  .accordion-section:hover .accordion-head span[class*="h-px"] { width: 3.5rem; }
+}
