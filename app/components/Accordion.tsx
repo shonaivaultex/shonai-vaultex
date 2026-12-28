@@ -79,8 +79,13 @@ export function Accordion({
   }
 
   return (
-    <section id={id} className={`accordion-section group scroll-mt-20 bg-[#090a0c] ${className}`} data-open={open}>
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <section id={id} className={`accordion-section group relative overflow-hidden scroll-mt-20 bg-[#090a0c] ${className}`} data-open={open}>
+      {label && (
+        <span aria-hidden="true" className="accordion-watermark pointer-events-none absolute -right-4 top-1/2 select-none whitespace-nowrap text-[22vw] font-black leading-none tracking-[-0.04em] sm:text-[13rem]">
+          {label}
+        </span>
+      )}
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <h2>
           <button
             type="button"

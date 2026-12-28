@@ -107,3 +107,11 @@ button:not(:disabled):active, a[href]:active {
   .accordion-section[data-open="false"]:hover .accordion-head span[aria-hidden="true"].h-px { background-color: #090a0c !important; }
   .accordion-section[data-open="true"]:hover { background-color: #101216; }
 }
+
+/* Watermark label rises behind the heading on hover */
+.accordion-watermark { color: rgba(0,0,0,.28); opacity: 0; transform: translateY(calc(-50% + 28px)) scale(.985); transition: opacity .45s ease, transform .45s ease; }
+@media (hover: hover) {
+  .accordion-section:hover .accordion-watermark { opacity: 1; transform: translateY(-50%) scale(1); }
+  .accordion-section[data-open="true"] .accordion-watermark { color: rgba(242,109,33,.10); }
+  .accordion-section[data-open="true"]:hover .accordion-watermark { opacity: 1; }
+}
