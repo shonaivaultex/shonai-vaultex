@@ -28,10 +28,10 @@ export default function CoachPage() {
     <main className="bg-[#090a0c] text-white">
 
       {/* Hero */}
-      <section className="border-b border-white/10 py-32">
+      <section className="relative overflow-hidden border-b border-white/10 py-32">
         <div className="relative mx-auto max-w-7xl px-6">
 
-  <p className="absolute right-0 top-0 hidden text-[12rem] font-black leading-none tracking-[-0.08em] text-white/5 lg:block">
+  <p aria-hidden="true" className="pointer-events-none absolute right-6 top-10 hidden select-none text-[8rem] font-black leading-none tracking-[-0.08em] text-white/[0.04] xl:block">
     COACH
   </p>
 
@@ -67,7 +67,7 @@ export default function CoachPage() {
             <Link
               key={coach.name}
               href={coach.href}
-              className="group overflow-hidden border border-white/10 bg-white/[0.02]"
+              className="group relative overflow-hidden border border-white/10 bg-white/[0.02]"
             >
 
               <div className="relative aspect-[4/3] overflow-hidden">
@@ -80,12 +80,10 @@ export default function CoachPage() {
                   sizes="(min-width: 768px) 50vw, 95vw"
                   className="object-cover transition duration-500 group-hover:scale-105"
                 />
-
+                <p aria-hidden="true" className="pointer-events-none absolute bottom-3 right-4 select-none text-4xl font-black leading-none tracking-[-0.05em] text-white/25 transition-all duration-700 group-hover:text-white/40 sm:text-5xl">
+                  {coach.display}
+                </p>
               </div>
-<p className="absolute -right-6 top-2 text-[6rem] font-black leading-none tracking-[-0.08em] text-white/5 transition-all duration-700 group-hover:scale-110 group-hover:text-white/10 sm:text-[8rem]">
-  {coach.display}
-</p>
-
               <div className="p-8">
 
                 <p className="text-sm font-black tracking-[0.3em] text-orange-500">
