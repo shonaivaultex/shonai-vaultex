@@ -56,7 +56,7 @@ export default function HomePage() {
 
 
       <Accordion id="about" index="01" label="ABOUT US" title="YOUR PLACE." subtitle="VAULTEXについて" className="border-t border-white/10">
-          <p className="mt-6 max-w-3xl text-base font-bold leading-8 text-white/85">環境が合わないことで、やりたいことを諦めてほしくない。</p>
+          <p className="mt-6 max-w-3xl text-base font-bold leading-8 text-white/85">やりたい種目に、挑戦できる場所を庄内に。</p>
           <p className="mt-5 max-w-3xl text-sm leading-8 text-white/65">SHONAI VAULTEXは、山形県庄内地域の総合陸上クラブです。誰もが安心して、自分のペースで挑戦を続けられる陸上競技環境をつくります。上を目指すことも、仲間と体を動かすことも。どちらも歓迎します。</p>
           <div className="mt-10 grid gap-px bg-white/10 md:grid-cols-3">
             {[
