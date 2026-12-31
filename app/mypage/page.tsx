@@ -36,6 +36,18 @@ export default async function MyPage({ searchParams }: { searchParams: Promise<{
     {lineResult === "already_connected" && (
       <p className="mt-6 rounded-2xl border border-red-400/35 bg-red-400/[.07] px-5 py-4 text-sm font-bold leading-7 text-red-200">このLINEは別のアカウントに連携済みのため、連携できませんでした。心当たりがない場合は公式LINEでご相談ください。</p>
     )}
+    {lineResult === "line_only" && (
+      <p className="mt-6 rounded-2xl border border-red-400/35 bg-red-400/[.07] px-5 py-4 text-sm font-bold leading-7 text-red-200">このアカウントはLINEで登録済みのため、改めて連携する必要はありません。</p>
+    )}
+    {lineResult === "invalid_state" && (
+      <p className="mt-6 rounded-2xl border border-red-400/35 bg-red-400/[.07] px-5 py-4 text-sm font-bold leading-7 text-red-200">LINE認証の途中でブラウザが切り替わったか、時間が空いたため連携できませんでした。同じブラウザで、もう一度「LINE連携する」からお試しください。</p>
+    )}
+    {lineResult === "cancelled" && (
+      <p className="mt-6 rounded-2xl border border-red-400/35 bg-red-400/[.07] px-5 py-4 text-sm font-bold leading-7 text-red-200">LINEの許可画面でキャンセルされたため、連携しませんでした。もう一度お試しください。</p>
+    )}
+    {lineResult === "failed" && (
+      <p className="mt-6 rounded-2xl border border-red-400/35 bg-red-400/[.07] px-5 py-4 text-sm font-bold leading-7 text-red-200">LINEとの通信でエラーが発生し、連携できませんでした。時間をおいてもう一度お試しください。繰り返す場合は公式LINEでご相談ください。</p>
+    )}
     <div className="mt-8 grid gap-5 sm:grid-cols-2">
       {userId && !isLineLinked && (
         <a href="/api/line/connect?portal=athlete&next=%2Fmypage" className="rounded-3xl border border-emerald-400/35 bg-emerald-400/[.07] p-7 hover:bg-emerald-400/15 sm:col-span-2"><MessageCircle aria-hidden="true" size={36} className="text-emerald-300"/><h2 className="mt-6 text-2xl font-black">LINE連携</h2><p className="mt-3 leading-7 text-white/70">未連携です。公式LINEでお知らせを受け取り、参加の申込みもできるようになります。</p><p className="mt-8 font-bold text-emerald-300">LINE連携する →</p></a>
