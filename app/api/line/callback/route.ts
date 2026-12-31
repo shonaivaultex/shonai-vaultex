@@ -31,37 +31,37 @@ export async function GET(request: Request) {
     const token = await exchangeLineCode(code, lineCallbackUrl(url.origin));
     const profile = await fetchLineProfile(token.access_token);
     const admin = createAdminClient();
-    if (saved.mode === "connect") {
+    if (oauth.mode === "connect") {
       const supabase = await createClient();
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return errorRedirect(url.origin, "login_required", `/login?next=${encodeURIComponent(saved.next)}`);
-      if (user.app_metadata.line_only) return errorRedirect(url.origin, "line_only", saved.next);
+      if (!user) return errorRedirect(url.origin, "login_required", `/login?next=${encodeURIComponent(oauth.next)}`);
+      if (user.app_metadata.line_only) return errorRedirect(url.origin, "line_only", oauth.next);
       const { data: occupied, error: occupiedError } = await admin.from("line_account_connections").select("user_id,portal").eq("line_user_id", profile.userId).maybeSingle();
       if (occupiedError) throw occupiedError;
-      if (occupied && occupied.user_id !== user.id) return errorRedirect(url.origin, "already_connected", saved.next);
+      if (occupied && occupied.user_id !== user.id) return errorRedirect(url.origin, "already_connected", oauth.next);
       if (occupied) {
         // 同じアカウントで別ポータル（家族用など）に連携済みの場合は、このポータルへ付け替える
         const { error } = await admin.from("line_account_connections").update({
-          portal: saved.portal, display_name: profile.displayName ?? null, updated_at: new Date().toISOString(),
+          portal: oauth.portal, display_name: profile.displayName ?? null, updated_at: new Date().toISOString(),
         }).eq("line_user_id", profile.userId);
         if (error) throw error;
-        const destination = new URL(safeInternalPath(saved.next), url.origin);
+        const destination = new URL(safeInternalPath(oauth.next), url.origin);
         destination.searchParams.set("line", "connected");
         return NextResponse.redirect(destination);
       }
       const { error } = await admin.from("line_account_connections").upsert({
-        user_id: user.id, line_user_id: profile.userId, portal: saved.portal,
+        user_id: user.id, line_user_id: profile.userId, portal: oauth.portal,
         display_name: profile.displayName ?? null, updated_at: new Date().toISOString(),
       }, { onConflict: "user_id,portal" });
       if (error) throw error;
-      const destination = new URL(safeInternalPath(saved.next), url.origin);
+      const destination = new URL(safeInternalPath(oauth.next), url.origin);
       destination.searchParams.set("line", "connected");
       return NextResponse.redirect(destination);
     }
 
     const { data: connection, error: lookupError } = await admin.from("line_account_connections").select("user_id,portal").eq("line_user_id", profile.userId).maybeSingle();
     if (lookupError) throw lookupError;
-    if (!connection && saved.next === "/join" && saved.portal === "athlete") {
+    if (!connection && oauth.next === "/join" && oauth.portal === "athlete") {
       const ticket = randomBytes(32).toString("hex");
       const { error } = await admin.from("line_join_tickets").upsert({
         line_id: profile.userId, token_hash: createHash("sha256").update(ticket).digest("hex"),
@@ -81,7 +81,7 @@ export async function GET(request: Request) {
     const { error: verifyError } = await supabase.auth.verifyOtp({ type: "magiclink", token_hash: link.properties.hashed_token });
     if (verifyError) throw verifyError;
     const fallback = connection.portal === "family" ? "/family" : "/mypage";
-    return NextResponse.redirect(new URL(saved.next === "/join" ? fallback : safeInternalPath(saved.next, fallback), url.origin));
+    return NextResponse.redirect(new URL(oauth.next === "/join" ? fallback : safeInternalPath(oauth.next, fallback), url.origin));
   } catch (error) {
     console.error("LINE OAuth failed", { message: error instanceof Error ? error.message : "unknown" });
     return errorRedirect(url.origin, "failed", backTo);
