@@ -19,6 +19,10 @@ export default function LineConnectionSettings({ portal = "athlete", initial, co
     const result = params.get("line");
     if (result === "connected") setNotice({ ok: true, text: "LINE連携が完了しました。" });
     if (result === "already_connected") setNotice({ ok: false, text: "このLINEは別のアカウントに連携済みのため、連携できませんでした。心当たりがない場合は公式LINEでご相談ください。" });
+    if (result === "line_only") setNotice({ ok: false, text: "このアカウントはLINEで登録済みのため、改めて連携する必要はありません。" });
+    if (result === "invalid_state") setNotice({ ok: false, text: "LINE認証の途中でブラウザが切り替わったか、時間が空いたため連携できませんでした。同じブラウザでもう一度お試しください。" });
+    if (result === "cancelled") setNotice({ ok: false, text: "LINEの許可画面でキャンセルされたため、連携しませんでした。もう一度お試しください。" });
+    if (result === "failed") setNotice({ ok: false, text: "LINEとの通信でエラーが発生し、連携できませんでした。時間をおいてもう一度お試しください。繰り返す場合は公式LINEでご相談ください。" });
     if (result) {
       params.delete("line");
       const query = params.toString();
