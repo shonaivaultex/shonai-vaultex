@@ -8,7 +8,7 @@ import { exchangeLineCode, fetchLineProfile, lineCallbackUrl, safeInternalPath, 
 type OAuthState = { state: string; mode: "connect" | "login"; portal: LinePortal; next: string };
 
 function errorRedirect(origin: string, code: string, fallback = "/login") {
-  const target = new URL(fallback, origin);
+  const target = new URL(safeInternalPath(fallback, "/login"), origin);
   target.searchParams.set("line", code);
   return NextResponse.redirect(target);
 }
@@ -21,7 +21,12 @@ export async function GET(request: Request) {
   let saved: OAuthState | null = null;
   try { saved = raw ? JSON.parse(raw) as OAuthState : null; } catch { saved = null; }
   const code = url.searchParams.get("code");
-  if (!saved || !code || url.searchParams.get("state") !== saved.state) return errorRedirect(url.origin, "invalid_state");
+  const oauth = saved;
+  // 連携モードの失敗はログイン画面ではなく、開始した画面（マイページ等）へ理由付きで戻す
+  const backTo = oauth?.mode === "connect" ? safeInternalPath(oauth.next) : "/login";
+  if (!oauth || url.searchParams.get("state") !== oauth.state) return errorRedirect(url.origin, "invalid_state", backTo);
+  // LINE側で許可しなかった場合などは code なしで error が返る
+  if (url.searchParams.get("error") || !code) return errorRedirect(url.origin, "cancelled", backTo);
   try {
     const token = await exchangeLineCode(code, lineCallbackUrl(url.origin));
     const profile = await fetchLineProfile(token.access_token);
@@ -30,9 +35,20 @@ export async function GET(request: Request) {
       const supabase = await createClient();
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return errorRedirect(url.origin, "login_required", `/login?next=${encodeURIComponent(saved.next)}`);
-      if (user.app_metadata.line_only) return errorRedirect(url.origin, "already_connected", saved.next);
-      const { data: occupied } = await admin.from("line_account_connections").select("user_id").eq("line_user_id", profile.userId).maybeSingle();
+      if (user.app_metadata.line_only) return errorRedirect(url.origin, "line_only", saved.next);
+      const { data: occupied, error: occupiedError } = await admin.from("line_account_connections").select("user_id,portal").eq("line_user_id", profile.userId).maybeSingle();
+      if (occupiedError) throw occupiedError;
       if (occupied && occupied.user_id !== user.id) return errorRedirect(url.origin, "already_connected", saved.next);
+      if (occupied) {
+        // 同じアカウントで別ポータル（家族用など）に連携済みの場合は、このポータルへ付け替える
+        const { error } = await admin.from("line_account_connections").update({
+          portal: saved.portal, display_name: profile.displayName ?? null, updated_at: new Date().toISOString(),
+        }).eq("line_user_id", profile.userId);
+        if (error) throw error;
+        const destination = new URL(safeInternalPath(saved.next), url.origin);
+        destination.searchParams.set("line", "connected");
+        return NextResponse.redirect(destination);
+      }
       const { error } = await admin.from("line_account_connections").upsert({
         user_id: user.id, line_user_id: profile.userId, portal: saved.portal,
         display_name: profile.displayName ?? null, updated_at: new Date().toISOString(),
@@ -68,6 +84,6 @@ export async function GET(request: Request) {
     return NextResponse.redirect(new URL(saved.next === "/join" ? fallback : safeInternalPath(saved.next, fallback), url.origin));
   } catch (error) {
     console.error("LINE OAuth failed", { message: error instanceof Error ? error.message : "unknown" });
-    return errorRedirect(url.origin, "failed");
+    return errorRedirect(url.origin, "failed", backTo);
   }
 }
