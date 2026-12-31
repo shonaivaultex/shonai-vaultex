@@ -19,11 +19,17 @@ export default function LoginPage() {
     const hash = new URLSearchParams(window.location.hash.slice(1));
     const authType = hash.get("type");
     const lineResult = params.get("line");
-    const lineMessage = lineResult === "not_connected"
-      ? "申請中の方は承認をお待ちください。既存会員はメールでログインして設定からLINEを連携できます。"
-      : lineResult
-        ? "LINEログインを完了できませんでした。もう一度お試しください。"
-        : "";
+    const lineMessages: Record<string, string> = {
+      not_connected: "このLINEはまだ会員アカウントに連携されていません。申請中の方は承認をお待ちください。既存会員はメールでログインして、マイページからLINEを連携してください。",
+      already_connected: "このLINEは別のアカウントに連携済みのため、連携できませんでした。心当たりがない場合は公式LINEでご相談ください。",
+      line_only: "このアカウントはLINEで登録済みのため、改めて連携する必要はありません。LINEでログインしてください。",
+      invalid_state: "LINE認証の途中でブラウザが切り替わったか、時間が空いたため完了できませんでした。同じブラウザで、最初からもう一度お試しください。",
+      cancelled: "LINEの許可画面でキャンセルされたため、完了しませんでした。もう一度お試しください。",
+      login_required: "ログインの有効期限が切れたため、LINE連携を完了できませんでした。メールでログインし直してから、もう一度お試しください。",
+      not_configured: "LINE連携は現在利用できません。管理者にお問い合わせください。",
+      failed: "LINEとの通信でエラーが発生し、完了できませんでした。時間をおいてもう一度お試しください。繰り返す場合は公式LINEでご相談ください。",
+    };
+    const lineMessage = lineResult ? (lineMessages[lineResult] ?? "LINEログインを完了できませんでした。もう一度お試しください。") : "";
     const lineUpdate = lineMessage ? window.setTimeout(() => setLineError(lineMessage), 0) : undefined;
 
     if (params.has("code") || authType === "invite" || authType === "recovery") {
