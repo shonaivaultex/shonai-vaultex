@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   
   description:
-    "山形県庄内地域を拠点とする総合陸上クラブ、SHONAI VAULTEX。挑戦する人を増やし、庄内から全国へ。",
+    "庄内から、全日本へ。自分のペースで挑戦できる場所。山形県庄内地域の総合陸上クラブ、SHONAI VAULTEX。",
     keywords: [
   "SHONAI VAULTEX",
   "庄内陸上クラブ",
@@ -46,7 +46,7 @@ metadataBase: new URL("https://shonai-vaultex.vercel.app"),
 openGraph: {
   title: "SHONAI VAULTEX",
   description:
-    "庄内から、全国へ。挑戦する人を増やす総合陸上クラブ。",
+    "庄内から、全日本へ。自分のペースで挑戦できる場所。山形県庄内地域の総合陸上クラブ。",
   url: "https://shonai-vaultex.vercel.app",
   siteName: "SHONAI VAULTEX",
   locale: "ja_JP",
