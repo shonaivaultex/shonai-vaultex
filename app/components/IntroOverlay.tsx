@@ -48,13 +48,7 @@ export function IntroOverlay() {
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_SCRIPT }} />
-      <div
-        role="presentation"
-        aria-hidden="true"
-        onClick={skip}
-        className={`vaultex-intro fixed inset-0 z-[100] overflow-hidden bg-[#090a0c] transition-opacity duration-[900ms] ease-in-out ${leaving ? "pointer-events-none opacity-0" : "opacity-100"}`}
-      >
-        <style>{`
+      <style>{`
           html[data-vaultex-intro="skip"] .vaultex-intro { display: none !important; }
           @keyframes vaultex-soft-in { 0% { opacity: 0; transform: scale(.965); } 100% { opacity: 1; transform: scale(1); } }
           @keyframes vaultex-fade-up { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
@@ -65,8 +59,23 @@ export function IntroOverlay() {
           .vaultex-rule { animation: vaultex-rule 1.1s ease-out .95s both; }
           .vaultex-slogan { animation: vaultex-fade-up 1.1s ease-out 1.2s both; }
           .vaultex-glow { animation: vaultex-glow 1.6s ease-out .2s both; }
-        `}</style>
-
+      `}</style>
+      <div
+        role="presentation"
+        aria-hidden="true"
+        onClick={skip}
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 100,
+          overflow: "hidden",
+          backgroundColor: "#090a0c",
+          opacity: leaving ? 0 : 1,
+          pointerEvents: leaving ? "none" : "auto",
+          transition: "opacity 900ms ease-in-out",
+        }}
+        className="vaultex-intro"
+      >
         {/* soft accent glow behind logo */}
         <div className="vaultex-glow absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-[68%] rounded-full bg-[radial-gradient(circle,rgba(242,109,33,.28),rgba(107,170,79,.12)_55%,transparent_72%)] blur-2xl" />
 

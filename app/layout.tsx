@@ -76,6 +76,17 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[#090a0c] font-sans text-white">
+  {/* Intro pre-paint guard: runs before any page content is parsed so the
+      homepage never flashes before the intro overlay, and repeat visits in
+      the same session never show the overlay. Inline styles here do not
+      depend on the external stylesheet loading first. */}
+  <script
+    dangerouslySetInnerHTML={{
+      __html:
+        'try{if(sessionStorage.getItem("vaultex-intro-seen")||window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.vaultexIntro="skip"}}catch(e){}',
+    }}
+  />
+  <style>{`html{background:#090a0c}.vaultex-intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:#090a0c}html[data-vaultex-intro="skip"] .vaultex-intro{display:none!important}`}</style>
   <PWARegister />
   <NavigationProgress />
   <SiteChrome><Header /></SiteChrome>
