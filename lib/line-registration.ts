@@ -31,7 +31,7 @@ export function decodeAction(data: string, lineUserId: string, secret: string, n
 }
 export function registrationCommand(text: string): "join" | "cancel" | null {
   const value = text.normalize("NFKC").trim();
-  if (["参加", "参加する", "練習に参加", "練習に参加する", "参加申込", "参加申し込み"].includes(value)) return "join";
+  if (["参加", "参加する", "練習に参加", "練習に参加する", "参加申込", "参加申し込み", "練習会に参加", "練習会に参加する"].includes(value)) return "join";
   if (["キャンセル", "参加キャンセル", "申込キャンセル", "不参加"].includes(value)) return "cancel";
   return null;
 }
