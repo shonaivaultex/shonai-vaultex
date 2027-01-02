@@ -47,7 +47,7 @@ export default function HomePage() {
           <div id="how-to-join" className="scroll-mt-24 rounded-2xl border border-white/10 bg-[#0c0d10] p-6 sm:p-10">
           <SectionLabel index="02-2">HOW TO START｜はじめ方</SectionLabel>
           <h3 className="mt-3 text-2xl font-black tracking-[-0.03em] sm:text-3xl">参加までの流れ</h3>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-white/60">まずは公式LINEから。登録方法は相談のうえでご案内します。</p>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-white/60">まずは公式LINEから。初回体験は相談だけで登録不要で参加できます。2回目以降は、公式LINE登録者特典のマイページをお試し登録して申込みます。</p>
           <div className="mt-7"><JoinSteps /></div>
           <CtaLink href="https://line.me/R/ti/p/@082fhyco" className="mt-8 inline-flex">参加・体験を相談する</CtaLink>
           </div>
@@ -106,7 +106,7 @@ export default function HomePage() {
             {[
               ["土日中心・不定期", "毎週ではありません。日時・場所は開催ごとにお知らせします。"],
               ["事前申込制・各回定員あり", "定員・締切・受付方法は各回の案内でご確認ください。"],
-              ["マイページで申込み", "予定確認と参加申込みはマイページから。記録や動画は希望に応じて活用します。"],
+              ["LINE・マイページで申込み", "初回体験は公式LINEの相談だけで参加できます。2回目以降はお試し登録のうえ、公式LINEの「練習会に参加する」ボタンまたはマイページから申込みます。"],
             ].map(([title, body]) => (
               <article key={title} className="rounded-2xl border border-white/15 bg-[#111317] p-6">
                 <h3 className="text-lg font-black text-orange-400">{title}</h3>
@@ -145,7 +145,7 @@ export default function HomePage() {
             <div className="rounded-3xl border border-white/10 bg-[#111317] p-6 sm:p-8 lg:col-span-7">
               <p className="text-xs font-black tracking-[0.18em] text-orange-400">BEFORE YOU JOIN｜参加の前に</p>
               <h3 className="mt-2 text-xl font-black">参加までの流れ</h3>
-              <p className="mt-4 text-sm leading-7 text-white/65">公式LINEで相談 → 登録申請 → 参加申込み → 当日参加。詳しくは上の「参加までの流れ」をご覧ください。</p>
+              <p className="mt-4 text-sm leading-7 text-white/65">初回体験は公式LINEで相談するだけで登録不要で参加できます。継続する場合は、お試し登録 → 公式LINEの「練習会に参加する」ボタンまたはマイページから参加申込み → 当日参加。詳しくは上の「参加までの流れ」をご覧ください。</p>
               <p className="mt-4 text-xs leading-6 text-white/60">各回の定員・締切・受付方法は、開催案内でご確認ください。</p>
               <CtaLink href="#how-to-join" variant="outline" className="mt-4">初めての方：参加までの流れを見る</CtaLink>
             </div>
@@ -165,7 +165,7 @@ export default function HomePage() {
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="mt-7 max-w-md text-sm font-medium leading-7 text-white/65">
-                登録後はマイページで、予定・記録・成長をまとめて確認できます。
+                公式LINE登録者特典として、お試し登録後はマイページで予定・記録・成長をまとめて確認できます。お試し登録で入会が確定したり、費用が発生したりすることはありません。
               </p>
               <div className="mt-8 grid gap-3 sm:grid-cols-3">
                 {[
@@ -193,7 +193,7 @@ export default function HomePage() {
             <div className="space-y-6 self-end text-sm font-semibold lg:col-span-4">
               <ContactLine icon={MapPin}>山形県庄内地域（場所は開催ごとに案内）</ContactLine>
               <ContactLine icon={Mail}>shonaivaultex@gmail.com</ContactLine>
-              <ContactLine icon={Phone}>入会前のご相談は公式LINEから</ContactLine>
+              <ContactLine icon={Phone}>参加前のご相談は公式LINEから</ContactLine>
             </div>
           </div>
       </Accordion>
