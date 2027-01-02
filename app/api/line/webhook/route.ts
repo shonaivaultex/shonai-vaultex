@@ -38,7 +38,7 @@ async function handle(event: Event, secret: string, token: string) {
   const admin = createAdminClient();
   const { data: context, error } = await admin.rpc("line_practice_context", { p_line_id: lineId, p_athlete: action.athlete || null, p_cancel: action.mode === "cancel", p_page: action.page || 0, p_schedule: action.schedule || null });
   if (error) throw new Error("Practice lookup failed");
-  if (!context.connected) return reply(`最初に会員アカウントとLINEを連携してください。登録・ログイン後、設定から「LINE連携」を行えます。\n${appUrl()}/mypage/menu?settings=1#settings\n連携後、もう一度「参加」と送ってください。`);
+  if (!context.connected) return reply(`練習会への申込みには、マイページのお試し登録が必要です。\n▼お試し登録はこちら\n${appUrl()}/join\n登録・承認後に、このLINEで申込みできます。お試し登録で入会が確定したり、費用が発生したりすることはありません。\n\n既に登録済みの方は、マイページ設定からLINE連携してください。\n${appUrl()}/mypage/menu?settings=1#settings\n連携後、もう一度「参加」と送ってください。`);
   const athletes = context.athletes as Athlete[];
   if (!athletes.length) return reply("参加申込みできる会員が見つかりません。会員登録または保護者の出欠変更権限をコーチに確認してください。");
   if (!action.athlete) {
