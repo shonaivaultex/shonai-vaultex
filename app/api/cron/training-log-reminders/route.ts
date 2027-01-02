@@ -82,7 +82,7 @@ async function sendTomorrowScheduleReminders(admin: ReturnType<typeof createAdmi
   const athleteIds = [...new Set(attendance.map((item) => item.user_id))];
   const { data: linkRows, error: linksError } = athleteIds.length
     ? await admin.from("guardian_athlete_links").select("guardian_id,athlete_id").in("athlete_id", athleteIds).eq("status", "active")
-    : { data: [] as { user_id: string }[], error: null };
+    : { data: [] as { guardian_id: string; athlete_id: string }[], error: null };
   if (linksError) throw linksError;
 
   const athletesByGuardian = new Map<string, string[]>();
