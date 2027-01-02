@@ -17,10 +17,20 @@ const coaches = [
     display: "DECATHLON",
     role: "ASSISTANT COACH",
     roleJa: "アシスタントコーチ",
-    image: "/coming-soon.jpg",
+    image: null,
     href: "/coach/takato-yamaguchi",
     specialty: ["十種競技", "ハードル", "やり投げ", "砲丸投げ"],
     pb: { event: "十種競技 PB", value: "6365pt" },
+  },
+  {
+    name: "岩城 湘",
+    display: "SPRINT",
+    role: "ASSISTANT COACH",
+    roleJa: "アシスタントコーチ",
+    image: null,
+    href: "/coach/sho-iwaki",
+    specialty: ["100m", "短距離"],
+    pb: { event: "100m PB", value: "10.75" },
   },
 ];
 
@@ -74,6 +84,7 @@ export default function CoachPage() {
 
               <div className="relative aspect-[4/3] overflow-hidden">
 
+                {coach.image ? (
                 <Image
                   src={coach.image}
                   alt={coach.name}
@@ -82,6 +93,12 @@ export default function CoachPage() {
                   sizes="(min-width: 768px) 50vw, 95vw"
                   className="object-cover transition duration-500 group-hover:scale-105"
                 />
+                ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_80%_10%,rgba(242,109,33,0.16),transparent_55%),linear-gradient(135deg,#0d1b2a,#090a0c)]">
+                  <p className="text-xs font-black tracking-[0.35em] text-orange-500">PHOTO COMING SOON</p>
+                  <p className="text-sm font-bold text-white/50">写真は準備中です</p>
+                </div>
+                )}
                 <p aria-hidden="true" className="pointer-events-none absolute bottom-3 right-4 select-none text-4xl font-black leading-none tracking-[-0.05em] text-white/25 transition-all duration-700 group-hover:text-white/40 sm:text-5xl">
                   {coach.display}
                 </p>
