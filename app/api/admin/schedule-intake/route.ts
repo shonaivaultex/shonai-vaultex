@@ -255,10 +255,56 @@ async function notifyLineWithJoinButton(
   text: string,
   startsAt: Date,
 ) {
-  const { data: connections } = await supabase
+  const { data: connectionRows } = await supabase
     .from("line_account_connections")
-    .select("line_user_id")
+    .select("user_id,line_user_id,portal")
     .eq("notify_schedule", true);
+  // 退会・休会した会員には通知しない（LINE連携自体は残し、再開時にそのまま使える）。
+  // 選手本人は member_status='active' のみ。保護者は active な選手と連携している場合のみ。
+  const connectionUserIds = [...new Set((connectionRows ?? []).map((conn) => conn.user_id))];
+  const { data: activePlayers } = connectionUserIds.length
+    ? await supabase
+        .from("players")
+        .select("user_id")
+        .in("user_id", connectionUserIds)
+        .eq("member_status", "active")
+    : { data: [] as { user_id: string }[] };
+  const activeAthleteIds = new Set((activePlayers ?? []).map((player) => player.user_id));
+  const familyGuardianIds = [
+    ...new Set(
+      (connectionRows ?? [])
+        .filter((conn) => conn.portal === "family")
+        .map((conn) => conn.user_id),
+    ),
+  ];
+  const { data: familyLinks } = familyGuardianIds.length
+    ? await supabase
+        .from("guardian_athlete_links")
+        .select("guardian_id,athlete_id")
+        .in("guardian_id", familyGuardianIds)
+        .eq("status", "active")
+    : { data: [] as { guardian_id: string; athlete_id: string }[] };
+  const linkedAthleteIds = [...new Set((familyLinks ?? []).map((link) => link.athlete_id))];
+  const { data: linkedActivePlayers } = linkedAthleteIds.length
+    ? await supabase
+        .from("players")
+        .select("user_id")
+        .in("user_id", linkedAthleteIds)
+        .eq("member_status", "active")
+    : { data: [] as { user_id: string }[] };
+  const linkedActiveAthleteIds = new Set(
+    (linkedActivePlayers ?? []).map((player) => player.user_id),
+  );
+  const guardiansOfActiveAthletes = new Set(
+    (familyLinks ?? [])
+      .filter((link) => linkedActiveAthleteIds.has(link.athlete_id))
+      .map((link) => link.guardian_id),
+  );
+  const connections = (connectionRows ?? []).filter((conn) =>
+    conn.portal === "family"
+      ? guardiansOfActiveAthletes.has(conn.user_id)
+      : activeAthleteIds.has(conn.user_id),
+  );
   const messagingSecret = process.env.LINE_MESSAGING_CHANNEL_SECRET;
   const messagingToken = process.env.LINE_MESSAGING_CHANNEL_ACCESS_TOKEN;
   const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://shonai-vaultex.vercel.app").replace(/\/$/, "");

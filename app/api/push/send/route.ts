@@ -60,6 +60,14 @@ export async function POST(request: Request) {
       recipientIds.push(...(familyLinks ?? []).map((item) => item.guardian_id as string));
     }
   }
+  // 退会・休会した会員にはLINE通知しない（LINE連携自体は残し、再開時にそのまま使える）。
+  // お知らせ・予定は既にactive会員とその保護者に絞られているが、フィードバック等も含め全経路で除外する。
+  // 保護者など players にいない送信先はそのまま残す。本人操作のテスト送信は除外しない。
+  if (kind !== "test" && recipientIds.length) {
+    const { data: recipientPlayers } = await admin.from("players").select("user_id,member_status").in("user_id", [...new Set(recipientIds)]);
+    const inactiveIds = new Set((recipientPlayers ?? []).filter((player) => player.member_status !== "active").map((player) => player.user_id as string));
+    recipientIds = recipientIds.filter((id) => !inactiveIds.has(id));
+  }
   const preference = kind === "feedback" || kind === "video_feedback" ? "notify_feedback" : kind === "schedule" ? "notify_schedule" : "notify_important";
   const { data: lineTargets } = recipientIds.length ? await admin.from("line_account_connections").select("user_id,line_user_id,portal").in("user_id", [...new Set(recipientIds)]).eq(preference, true) : { data: [] };
   const lineResults = await Promise.all((lineTargets ?? []).map((target) => {

@@ -65,11 +65,24 @@ async function sendTomorrowScheduleReminders(admin: ReturnType<typeof createAdmi
     .in("schedule_id", schedules.map((item) => item.id))
     .eq("status", "attending");
   if (attendanceError) throw attendanceError;
-  const attendance = (attendanceRows ?? []) as Attendance[];
+  // 退会・休会した会員（とその保護者）には通知しない（LINE連携自体は残す）。
+  const attendingAthleteIds = [...new Set((attendanceRows ?? []).map((item) => item.user_id))];
+  const { data: activePlayerRows, error: activePlayersError } = attendingAthleteIds.length
+    ? await admin
+        .from("players")
+        .select("user_id")
+        .in("user_id", attendingAthleteIds)
+        .eq("member_status", "active")
+    : { data: [] as { user_id: string }[], error: null };
+  if (activePlayersError) throw activePlayersError;
+  const activeAthleteIds = new Set((activePlayerRows ?? []).map((item) => item.user_id as string));
+  const attendance = ((attendanceRows ?? []) as Attendance[]).filter((item) =>
+    activeAthleteIds.has(item.user_id),
+  );
   const athleteIds = [...new Set(attendance.map((item) => item.user_id))];
   const { data: linkRows, error: linksError } = athleteIds.length
     ? await admin.from("guardian_athlete_links").select("guardian_id,athlete_id").in("athlete_id", athleteIds).eq("status", "active")
-    : { data: [], error: null };
+    : { data: [] as { user_id: string }[], error: null };
   if (linksError) throw linksError;
 
   const athletesByGuardian = new Map<string, string[]>();
