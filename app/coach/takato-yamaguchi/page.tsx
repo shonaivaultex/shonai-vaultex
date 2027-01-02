@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   Dumbbell,
   Users,
@@ -96,17 +95,12 @@ export default function CoachPage() {
   <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-2">
 
     {/* 写真 */}
-    <div className="overflow-hidden rounded-3xl">
-      <Image
-        src="/coming-soon.jpg"
-        alt="山口 天翔"
-        width={700}
-        height={900}
-        className="h-full w-full object-cover transition duration-500 hover:scale-105"
-        quality={95}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        priority
-      />
+    <div className="relative flex min-h-[480px] items-center justify-center overflow-hidden rounded-3xl bg-[radial-gradient(circle_at_80%_10%,rgba(242,109,33,0.16),transparent_55%),linear-gradient(135deg,#0d1b2a,#090a0c)]">
+      <p aria-hidden="true" className="pointer-events-none absolute bottom-4 right-5 select-none text-5xl font-black leading-none tracking-[-0.05em] text-white/10">DECATHLON</p>
+      <div className="text-center">
+        <p className="text-xs font-black tracking-[0.35em] text-orange-500">PHOTO COMING SOON</p>
+        <p className="mt-3 text-sm font-bold text-white/50">写真は準備中です</p>
+      </div>
     </div>
 
     {/* プロフィール */}
